@@ -1,0 +1,17 @@
+{
+ "product_code": "PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908",
+ "checks": {
+  "watertight": true,
+  "triangles": 92,
+  "tracking_faces": 92,
+  "silhouette_faces": 92,
+  "crease_segments": 72,
+  "extents_mm": [
+   2750.0,
+   250.0,
+   235.0
+  ],
+  "volume_mm3": 111021942.9
+ },
+ "all_pass": true
+}

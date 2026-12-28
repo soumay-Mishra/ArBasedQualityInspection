@@ -1,0 +1,89 @@
+{
+ "product_code": "BOOK-210-X-148-MM-5802A6",
+ "name": "Book 210 x 148 mm",
+ "drawing": "Demo book 210 x 20 x 148 mm",
+ "part_class": "Box",
+ "source": {
+  "file": null,
+  "format": "Parametric box",
+  "size_mm": [
+   210.0,
+   20.0,
+   148.0
+  ]
+ },
+ "units": "mm",
+ "coordinate_system": "right_handed_y_up",
+ "frame": "Canonical: millimetres, Y up, part resting on Y = 0, centred in X and Z.",
+ "t_source_to_canonical": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   -0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   10.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   -0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "files": {
+  "glb": "twin.glb",
+  "stl": "twin.stl",
+  "edges": "edges.json",
+  "tracking_model": "tracking_model.json",
+  "features": "features.json",
+  "validation": "validation_report.json"
+ },
+ "urls": {
+  "glb": "/storage/twins/BOOK-210-X-148-MM-5802A6/twin.glb",
+  "edges": "/storage/twins/BOOK-210-X-148-MM-5802A6/edges.json",
+  "tracking_model": "/storage/twins/BOOK-210-X-148-MM-5802A6/tracking_model.json",
+  "stl": "/storage/twins/BOOK-210-X-148-MM-5802A6/twin.stl"
+ },
+ "bbox_mm": {
+  "min": [
+   -105.0,
+   0.0,
+   -74.0
+  ],
+  "max": [
+   105.0,
+   20.0,
+   74.0
+  ],
+  "size": [
+   210.0,
+   20.0,
+   148.0
+  ]
+ },
+ "triangles": 12,
+ "recommended_viewpoint": {
+  "azimuth_deg": 35.0,
+  "elevation_deg": 35.0,
+  "distance_mm": 438.1,
+  "roll_deg": 0.0,
+  "target_mm": [
+   0.0,
+   10.0,
+   0.0
+  ]
+ },
+ "status": "GENERATED_FROM_CAD",
+ "built_at": "2026-12-09T05:51:56+00:00"
+}

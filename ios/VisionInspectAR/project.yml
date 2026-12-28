@@ -1,0 +1,30 @@
+# XcodeGen spec (on a Mac: brew install xcodegen && xcodegen generate && open VisionInspectAR.xcodeproj)
+name: VisionInspectAR
+options:
+  bundleIdPrefix: com.dkglabs
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  VisionInspectAR:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dkglabs.visioninspectar
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""          # set your Apple team ID in Xcode > Signing
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: VisionInspect AR
+        UILaunchScreen: {}
+        NSCameraUsageDescription: The camera is used to register the CAD twin on the part and to inspect it.
+        UIRequiredDeviceCapabilities: [arkit]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true     # the PC server on the local network (http or self-signed https)

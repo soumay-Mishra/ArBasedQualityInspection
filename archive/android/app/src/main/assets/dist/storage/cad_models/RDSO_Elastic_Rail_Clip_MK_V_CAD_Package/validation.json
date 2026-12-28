@@ -1,0 +1,57 @@
+{
+  "source_file": "erc_cad.pdf",
+  "drawing_reference": "RDSO/T-5919 (title block reading; verify against original master)",
+  "component": "Elastic Rail Clip MK-V with flat toe for 60 kg UIC/52 kg rail sections",
+  "model_status": "preliminary_inferred_3d_reconstruction",
+  "units": "mm",
+  "geometry": {
+    "valid_cad_solid": true,
+    "solid_count": 1,
+    "volume_mm3": 6124.524237147684,
+    "bounding_box_mm": {
+      "x": 98.08674242086754,
+      "y": 98.06454577836213,
+      "z": 68.16799906403989
+    },
+    "step_reimport_valid": true,
+    "step_reimport_solid_count": 1,
+    "glb_mesh_watertight": true,
+    "glb_vertices": 39142,
+    "glb_triangles": 78280
+  },
+  "drawing_dimensions_used": {
+    "section_AB_diameter_mm": 23.0,
+    "section_BC": "taper from \u00d820.64 mm to \u00d823 mm",
+    "section_CD_diameter_mm": 20.64,
+    "plan_span_mm": 90.0,
+    "side_elevation_height_mm": 68.0,
+    "elevation_length_mm": 110.0,
+    "other_visible_dimensions_mm": [
+      54,
+      15,
+      42.5,
+      41.8,
+      34.7,
+      48.7,
+      50.5,
+      21.2,
+      82,
+      35,
+      12
+    ]
+  },
+  "assumptions": [
+    "Drawing is marked NOT TO SCALE.",
+    "3D centreline and bend radii are not fully dimensioned; a C-shaped spatial centreline was inferred from the plan, elevation and side elevation.",
+    "Taper transition positions along the centreline are inferred.",
+    "Flat toe is approximated by flattening the terminal cross-section.",
+    "No validated spring force, heat-treatment, fatigue, or material-process model is included."
+  ],
+  "not_validated_for": [
+    "manufacturing release",
+    "fatigue life",
+    "spring force",
+    "railway service",
+    "certified dimensional inspection"
+  ]
+}

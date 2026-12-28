@@ -1,0 +1,90 @@
+{
+  "product_code": "PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908",
+  "name": "PSC sleeper BG 2750 mm (nominal)",
+  "drawing": "Nominal geometry from published dimensions, simplified; NOT drawing-verified. Upload the official CAD for inspection.",
+  "part_class": "Sleeper",
+  "source": {
+    "file": "sleeper.step",
+    "format": "STEP / IGES B-Rep",
+    "units": "mm"
+  },
+  "units": "mm",
+  "coordinate_system": "right_handed_y_up",
+  "frame": "Canonical: millimetres, Y up, part resting on Y = 0, centred in X and Z.",
+  "t_source_to_canonical": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      -0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      125.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -117.5
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "files": {
+    "glb": "twin.glb",
+    "stl": "twin.stl",
+    "edges": "edges.json",
+    "tracking_model": "tracking_model.json",
+    "features": "features.json",
+    "validation": "validation_report.json"
+  },
+  "urls": {
+    "glb": "/storage/twins/PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908/twin.glb",
+    "edges": "/storage/twins/PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908/edges.json",
+    "tracking_model": "/storage/twins/PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908/tracking_model.json",
+    "stl": "/storage/twins/PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908/twin.stl"
+  },
+  "bbox_mm": {
+    "min": [
+      -1375.0,
+      0.0,
+      -117.5
+    ],
+    "max": [
+      1375.0,
+      250.0,
+      117.5
+    ],
+    "size": [
+      2750.0,
+      250.0,
+      235.0
+    ]
+  },
+  "triangles": 92,
+  "recommended_viewpoint": {
+    "azimuth_deg": 35.0,
+    "elevation_deg": 35.0,
+    "distance_mm": 3879.9,
+    "roll_deg": 0.0,
+    "target_mm": [
+      0.0,
+      125.0,
+      0.0
+    ]
+  },
+  "status": "GENERATED_FROM_CAD",
+  "built_at": "2026-12-16T18:18:36+00:00",
+  "silhouette_bank": {
+    "views": 648,
+    "d0": 5662.4,
+    "bytes": 5971968
+  }
+}

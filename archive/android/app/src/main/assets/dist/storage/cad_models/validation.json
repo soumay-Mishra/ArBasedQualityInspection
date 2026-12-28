@@ -1,0 +1,72 @@
+{
+  "drawing": "T001687 assembly / T001688 flange / T001689 pipe / T001690 flange",
+  "units": "mm for STEP/STL; metres for GLB",
+  "material_specified": "SS 316",
+  "assembly": {
+    "valid": true,
+    "solid_count": 3,
+    "bounding_box_mm": {
+      "x": 214.657,
+      "y": 280.863,
+      "z": 144.058
+    },
+    "volume_mm3": 529577.776
+  },
+  "components": {
+    "T001688_Flange": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 175959.243,
+      "bounding_box_mm": {
+        "x": 144.034,
+        "y": 144.05,
+        "z": 15.066
+      }
+    },
+    "T001689_Curved_Pipe": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 171668.877,
+      "bounding_box_mm": {
+        "x": 142.283,
+        "y": 230.933,
+        "z": 72.267
+      }
+    },
+    "T001690_Flange": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 181949.656,
+      "bounding_box_mm": {
+        "x": 144.034,
+        "y": 144.05,
+        "z": 18.053
+      }
+    }
+  },
+  "parameters": {
+    "pipe_od_mm": 72.0,
+    "pipe_id_mm": 65.0,
+    "calculated_pipe_wall_mm": 3.5,
+    "drawing_wall_callout_mm": 4.0,
+    "bend_radius_centreline_mm": 270.0,
+    "bend_angle_deg": 42.0,
+    "straight_tangent_length_mm_each_end": 15.0,
+    "flange_od_mm": 144.0,
+    "flange_bore_mm": 72.0,
+    "flange_thickness_mm": 15.0,
+    "bolt_pattern": "8 x \u00d88.4 on \u00d8126.0 PCD",
+    "small_holes": "2 x \u00d84.0; angular clocking inferred (22.5, 202.5) degrees",
+    "T001690_collar": "\u00d887.9 x 3.0 mm"
+  },
+  "assumptions_and_open_items": [
+    "Pipe drawing gives \u00d872 OD and \u00d865 ID, which calculate to 3.5 mm radial wall; a separate 4.0 mm wall callout conflicts. Model uses the explicit diameters.",
+    "R270 is interpreted as centreline bend radius.",
+    "42-degree bend is interpreted as the centreline arc angle.",
+    "15 mm straight tangent length is included at each pipe end based on the drawing dimensions.",
+    "Two \u00d84 mm hole angular positions are inferred as 22.5 and 202.5 degrees; confirm from native CAD/dimensioned source.",
+    "The T001690 annular collar \u00d887.9 x 3 mm is interpreted from its section view.",
+    "Small stepped face details, weld preparations and exact weld geometry are simplified where not fully dimensioned.",
+    "Assembly is a geometric reconstruction, not a certified manufacturing release."
+  ]
+}

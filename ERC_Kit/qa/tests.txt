@@ -1,0 +1,249 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ar-visioninspect-ai-frontend@1.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 PROJECT/src/frontend
+
+ ↓ src/tracking/realVideo.test.ts (1 test | 1 skipped)
+ ↓ src/tracking/photoLock.test.ts (1 test | 1 skipped)
+ ✓ src/tracking/imuPredictor.test.ts (5 tests) 16ms
+stdout | src/tracking/registration.test.ts > registration state machine > locks without matching the guide: global auto-initialization from an unrelated viewpoint
+GLOBAL LOCK at frame 9 after 1 global search(es)
+
+ ✓ src/tracking/registration.test.ts (6 tests) 6975ms
+   ✓ registration state machine > locks onto the part from a roughly aligned guide (6 deg, 10 mm off) and reports the true pose 950ms
+   ✓ registration state machine > never locks on an empty scene and keeps showing the guide pose 330ms
+   ✓ registration state machine > degrades and falls back to the guide when the part leaves the view 610ms
+   ✓ registration state machine > locks without matching the guide: global auto-initialization from an unrelated viewpoint 3974ms
+   ✓ registration state machine > with global init disabled, a far guide never locks 1106ms
+ ↓ src/tracking/phoneReplay.test.ts (1 test | 1 skipped)
+ ✓ src/tracking/nativeAr.test.ts (3 tests) 35ms
+stdout | src/tracking/objectMotion.test.ts > lock follows the moving object > stays locked and on the part while the part is turned 10 deg per frame
+object turned 280 deg: not-tracked frames 0/28, max error while moving 0.18 deg / 0.54 mm; states NNTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+stdout | src/tracking/objectMotion.test.ts > lock follows the moving object > once superimposed, stays in place through occlusion and re-locks at once
+occlusion: states DDDDDDDDDDDNNNNNNNNNNNNNNNNNT, twin moved at most 0.09 mm while hidden, re-locked after 1 frame(s)
+
+ ✓ src/tracking/objectMotion.test.ts (2 tests) 15775ms
+   ✓ lock follows the moving object > stays locked and on the part while the part is turned 10 deg per frame 10727ms
+   ✓ lock follows the moving object > once superimposed, stays in place through occlusion and re-locks at once 5047ms
+stdout | src/tracking/silhouetteInit.test.ts > silhouette initialisation > finds the pose from random views of a dark clip on a light table, any roll / distance / position
+SILHOUETTE bank 648 views in 3542 ms; per frame 54 ms; init <20deg 9/12, refined 10/12 | iou 0.87 init 10deg -> 0.1deg/0.1mm | iou 0.93 init 1deg -> 0.0deg/0.1mm | iou 0.28 init 90deg -> 93.4deg/717.3mm | iou 0.82 init 6deg -> 0.0deg/0.1mm | iou 0.56 init 171deg -> 158.0deg/10257.6mm | iou 0.73 init 16deg -> 0.1deg/0.2mm | iou 0.91 init 6deg -> 0.0deg/0.2mm | iou 0.92 init 2deg -> 0.1deg/0.2mm | iou 0.72 init 178deg -> 0.0deg/0.1mm | iou 0.87 init 5deg -> 0.0deg/0.1mm | iou 0.77 init 17deg -> 0.0deg/0.1mm | iou 0.80 init 4deg -> 0.1deg/0.2mm
+
+ ✓ src/tracking/silhouetteInit.test.ts (2 tests) 4483ms
+   ✓ silhouette initialisation > finds the pose from random views of a dark clip on a light table, any roll / distance / position 4366ms
+stdout | src/tracking/modelTracker.test.ts > model tracker (ground truth) > converges to the true pose from translation 6/-5/15 mm
+TIMING translation 6/-5/15 mm: 57 ms/frame
+RESULT translation 6/-5/15 mm: rot 0.160 deg, trans 0.12 mm, inliers 91.5 %, rms 0.26 px
+
+stdout | src/tracking/modelTracker.test.ts > model tracker (ground truth) > converges to the true pose from rotation ~4 deg about the part
+TIMING rotation ~4 deg about the part: 50 ms/frame
+RESULT rotation ~4 deg about the part: rot 0.160 deg, trans 0.12 mm, inliers 91.5 %, rms 0.26 px
+
+stdout | src/tracking/modelTracker.test.ts > model tracker (ground truth) > converges to the true pose from rotation ~8 deg about the part
+TIMING rotation ~8 deg about the part: 26 ms/frame
+RESULT rotation ~8 deg about the part: rot 0.160 deg, trans 0.12 mm, inliers 91.5 %, rms 0.26 px
+
+stdout | src/tracking/modelTracker.test.ts > model tracker (ground truth) > converges to the true pose from combined 5 deg + 8 mm
+TIMING combined 5 deg + 8 mm: 16 ms/frame
+RESULT combined 5 deg + 8 mm: rot 0.160 deg, trans 0.12 mm, inliers 91.5 %, rms 0.26 px
+
+ ✓ src/tracking/modelTracker.test.ts (6 tests) 615ms
+stdout | src/tracking/poseFilter.test.ts > 6-DoF pose filter (error-state EKF) > reduces jitter on a moving pose without lagging behind it
+FILTER mean rot error raw 0.319 -> 0.219 deg, trans raw 1.248 -> 0.897 mm
+
+ ✓ src/tracking/poseFilter.test.ts (3 tests) 16ms
+stdout | src/tracking/depthCheck.test.ts > depth check (ARCore depth / ToF) > accepts the twin at the measured distance
+true pose depth score 0.6864406779661016
+
+stdout | src/tracking/depthCheck.test.ts > depth check (ARCore depth / ToF) > rejects a twin placed 80 mm too far or too close (another object / wrong scale)
+offset 80 score 0.06751054852320675
+offset 40 score 0.1722689075630252
+offset -80 score 0
+offset -110 score 0
+
+ ✓ src/tracking/depthCheck.test.ts (3 tests) 28ms
+ ✓ src/tracking/xrSession.test.ts (4 tests) 6ms
+ ↓ src/tracking/guideLock.test.ts (1 test | 1 skipped)
+ ✓ src/tracking/worldFusion.test.ts (2 tests) 8ms
+ ✓ src/utils/cameraCalibration.test.ts (6 tests) 7ms
+ ✓ src/tracking/inspectionGuard.test.ts (5 tests) 17ms
+stdout | src/tracking/serverBank.test.ts > server-built silhouette bank > BOOK-210-X-148-MM-5802A6: matches the app's own bank
+BOOK-210-X-148-MM-5802A6: 648 views, min descriptor cosine 0.9950, area diff mean 0.69 % / max 2.21 %, max centroid diff 0.52 px
+
+stdout | src/tracking/serverBank.test.ts > server-built silhouette bank > ERC-SOLIDWORKS-ECLIP: matches the app's own bank
+ERC-SOLIDWORKS-ECLIP: 648 views, min descriptor cosine 0.9889, area diff mean 0.83 % / max 1.79 %, max centroid diff 0.34 px
+
+stdout | src/tracking/serverBank.test.ts > server-built silhouette bank > ICF-TYPE-BOGIE-NOMINAL-SIMPLIFIE-C4FF69: matches the app's own bank
+ICF-TYPE-BOGIE-NOMINAL-SIMPLIFIE-C4FF69: 648 views, min descriptor cosine 0.9492, area diff mean 1.94 % / max 9.70 %, max centroid diff 0.78 px
+
+stdout | src/tracking/serverBank.test.ts > server-built silhouette bank > LHB-TYPE-COACH-NOMINAL-SIMPLIFIE-711E7B: matches the app's own bank
+LHB-TYPE-COACH-NOMINAL-SIMPLIFIE-711E7B: 648 views, min descriptor cosine 0.9906, area diff mean 1.39 % / max 5.96 %, max centroid diff 1.03 px
+
+stdout | src/tracking/serverBank.test.ts > server-built silhouette bank > PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908: matches the app's own bank
+PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908: 648 views, min descriptor cosine 0.9922, area diff mean 1.93 % / max 4.77 %, max centroid diff 0.50 px
+
+stdout | src/tracking/serverBank.test.ts > server-built silhouette bank > RAILPAD-GRSP-180-X-140-X-10-MM-N-4D4810: matches the app's own bank
+RAILPAD-GRSP-180-X-140-X-10-MM-N-4D4810: 648 views, min descriptor cosine 0.9923, area diff mean 1.16 % / max 6.39 %, max centroid diff 2.34 px
+
+stdout | src/tracking/serverBank.test.ts > server-built silhouette bank > WATER-BOTTLE-65-X-205-MM-895140: matches the app's own bank
+WATER-BOTTLE-65-X-205-MM-895140: 648 views, min descriptor cosine 0.9963, area diff mean 0.82 % / max 1.00 %, max centroid diff 0.40 px
+
+ ✓ src/tracking/serverBank.test.ts (7 tests) 19193ms
+   ✓ server-built silhouette bank > BOOK-210-X-148-MM-5802A6: matches the app's own bank 2060ms
+   ✓ server-built silhouette bank > ERC-SOLIDWORKS-ECLIP: matches the app's own bank 3720ms
+   ✓ server-built silhouette bank > ICF-TYPE-BOGIE-NOMINAL-SIMPLIFIE-C4FF69: matches the app's own bank 3780ms
+   ✓ server-built silhouette bank > LHB-TYPE-COACH-NOMINAL-SIMPLIFIE-711E7B: matches the app's own bank 4840ms
+   ✓ server-built silhouette bank > PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908: matches the app's own bank 1231ms
+   ✓ server-built silhouette bank > RAILPAD-GRSP-180-X-140-X-10-MM-N-4D4810: matches the app's own bank 1519ms
+   ✓ server-built silhouette bank > WATER-BOTTLE-65-X-205-MM-895140: matches the app's own bank 2040ms
+stdout | src/tracking/busyDepth.test.ts > busy background with ARCore depth > locks the part without the guide held over it, never on the wrong place
+busy 0: edge density 12 %, lock at frame 2, overlap 90.9 %
+busy 1: edge density 12 %, lock at frame 2, overlap 99.1 %
+busy 2: edge density 9 %, lock at frame 1, overlap 97.0 %
+
+ ✓ src/tracking/busyDepth.test.ts (2 tests) 20799ms
+   ✓ busy background with ARCore depth > locks the part without the guide held over it, never on the wrong place 8288ms
+   ✓ busy background with ARCore depth > never locks on the busy background alone (depth = flat table) 12509ms
+stdout | src/tracking/genericTracking.test.ts > generic product: markerless lock from any angle > locks a box twin (book) from random viewpoints far from the guide
+view 0: lock at frame 1, corner error 0.1 px
+view 1: lock at frame 1, corner error 0.0 px
+view 2: lock at frame 1, corner error 0.0 px
+view 3: lock at frame 1, corner error 0.0 px
+view 4: lock at frame -1, corner error Infinity px
+view 5: lock at frame 1, corner error 0.0 px
+
+ ✓ src/tracking/genericTracking.test.ts (1 test) 23106ms
+   ✓ generic product: markerless lock from any angle > locks a box twin (book) from random viewpoints far from the guide 23105ms
+stdout | src/utils/autoCalibration.test.ts > automatic focal refinement > recovers a 10 % focal error on the ERC clip
+ERC: final focal / true = 0.995
+
+stdout | src/utils/autoCalibration.test.ts > automatic focal refinement > recovers a 10 % focal error on a generic box twin (book 210 x 30 x 148 mm)
+Box: final focal / true = 1.015
+
+ ✓ src/utils/autoCalibration.test.ts (2 tests) 7245ms
+   ✓ automatic focal refinement > recovers a 10 % focal error on the ERC clip 4912ms
+   ✓ automatic focal refinement > recovers a 10 % focal error on a generic box twin (book 210 x 30 x 148 mm) 2331ms
+stdout | src/tracking/clutterLock.test.ts > lock on one clip inside a heap of identical clips > locks the clip under the guide, never a neighbour
+heap 0: edge density 17 %, lock at frame 2, wrong-lock frames 0, overlap with the true clip 97.5 %
+heap 1: edge density 16 %, lock at frame 4, wrong-lock frames 0, overlap with the true clip 95.2 %
+heap 2: edge density 13 %, lock at frame -1, wrong-lock frames 0, overlap with the true clip 0.0 %
+heap 3: edge density 12 %, lock at frame 2, wrong-lock frames 0, overlap with the true clip 90.2 %
+heap 4: edge density 16 %, lock at frame 11, wrong-lock frames 0, overlap with the true clip 98.8 %
+
+ ✓ src/tracking/clutterLock.test.ts (1 test) 45957ms
+   ✓ lock on one clip inside a heap of identical clips > locks the clip under the guide, never a neighbour 45956ms
+stdout | src/tracking/globalSearch.test.ts > global auto-initialization (no init guide) > finds the clip at az 200 / el 65 / roll 12 / 270 mm, off-centre
+GLOBAL az 200 / el 65 / roll 12 / 270 mm, off-centre: 3154 ms, rot 0.07 deg, trans 0.32 mm, inliers 86.2 %, templates 486
+
+stdout | src/tracking/globalSearch.test.ts > global auto-initialization (no init guide) > finds the clip at az 117 / el 33 / roll -9 / 340 mm, off-centre
+GLOBAL az 117 / el 33 / roll -9 / 340 mm, off-centre: 1822 ms, rot 0.16 deg, trans 0.23 mm, inliers 90.0 %, templates 486
+
+stdout | src/tracking/globalSearch.test.ts > global auto-initialization (no init guide) > finds the clip at az 305 / el 52 / roll 27 / 300 mm, centred
+GLOBAL az 305 / el 52 / roll 27 / 300 mm, centred: 1926 ms, rot 0.48 deg, trans 0.90 mm, inliers 92.2 %, templates 486
+
+stdout | src/tracking/globalSearch.test.ts > global auto-initialization (no init guide) > finds the clip on a cluttered background from random viewpoints (>= 9 of 10)
+CLUTTER 10/10 | OK  rot 0.51 trans 0.5 inl 95% | OK  rot 0.15 trans 0.2 inl 78% | OK  rot 0.04 trans 0.2 inl 88% | OK  rot 0.59 trans 0.6 inl 88% | OK  rot 0.11 trans 0.2 inl 88% | OK  rot 0.71 trans 1.7 inl 89% | OK  rot 0.13 trans 0.3 inl 90% | OK  rot 0.13 trans 0.4 inl 75% | OK  rot 0.27 trans 0.8 inl 87% | OK  rot 0.18 trans 0.8 inl 85%
+
+stdout | src/tracking/globalSearch.test.ts > global auto-initialization (no init guide) > finds the clip on a textured (concrete-like) background
+TEXTURE 5/5 | rot 0.34 trans 1.2 inl 90% rms 0.40 | rot 0.65 trans 1.4 inl 93% rms 0.54 | rot 0.34 trans 1.4 inl 92% rms 0.53 | rot 0.38 trans 2.0 inl 89% rms 0.42 | rot 0.49 trans 1.5 inl 90% rms 0.32
+
+stdout | src/tracking/globalSearch.test.ts > global auto-initialization (no init guide) > never locks on a textured background without the part (no false lock)
+NO-PART TEXTURE: max inliers 30 %, never locked
+
+stdout | src/tracking/globalSearch.test.ts > global auto-initialization (no init guide) > finds a clip lying upside down (lower-hemisphere bank)
+UPSIDE-DOWN 3/3 | rot 0.09 trans 0.1 inl 91% rms 0.35 | rot 0.21 trans 0.3 inl 90% rms 0.29 | rot 0.07 trans 0.1 inl 90% rms 0.30
+
+stdout | src/tracking/globalSearch.test.ts > global auto-initialization (no init guide) > finds a dark (oiled / rusty) clip on a dark textured background
+DARK 4/4 | rot 0.15 trans 0.4 inl 85% rms 0.31 | rot 0.09 trans 0.4 inl 88% rms 0.34 | rot 0.32 trans 0.6 inl 86% rms 0.48 | rot 0.13 trans 0.2 inl 86% rms 0.22
+
+stdout | src/tracking/globalSearch.test.ts > global auto-initialization (no init guide) > finds the clip with strong glare (specular highlights)
+GLARE 4/4 | rot 0.13 trans 0.2 inl 90% rms 0.31 | rot 0.22 trans 0.1 inl 90% rms 0.41 | rot 0.40 trans 0.6 inl 87% rms 0.40 | rot 0.16 trans 0.2 inl 88% rms 0.28
+
+stdout | src/tracking/globalSearch.test.ts > global auto-initialization (no init guide) > locks onto one of several clips in view, never on a mix of them
+TWO CLIPS 3/3 | A rot 0.20 trans 0.2 inl 92% rms 0.18 | A rot 0.24 trans 0.2 inl 92% rms 0.27 | A rot 0.25 trans 0.2 inl 92% rms 0.18
+
+ ✓ src/tracking/globalSearch.test.ts (11 tests) 50127ms
+   ✓ global auto-initialization (no init guide) > finds the clip at az 200 / el 65 / roll 12 / 270 mm, off-centre 3259ms
+   ✓ global auto-initialization (no init guide) > finds the clip at az 117 / el 33 / roll -9 / 340 mm, off-centre 1948ms
+   ✓ global auto-initialization (no init guide) > finds the clip at az 305 / el 52 / roll 27 / 300 mm, centred 1949ms
+   ✓ global auto-initialization (no init guide) > finds the clip on a cluttered background from random viewpoints (>= 9 of 10) 12794ms
+   ✓ global auto-initialization (no init guide) > finds the clip on a textured (concrete-like) background 5907ms
+   ✓ global auto-initialization (no init guide) > never locks on a textured background without the part (no false lock) 7560ms
+   ✓ global auto-initialization (no init guide) > finds nothing that passes the quality gate on an empty scene 862ms
+   ✓ global auto-initialization (no init guide) > finds a clip lying upside down (lower-hemisphere bank) 2912ms
+   ✓ global auto-initialization (no init guide) > finds a dark (oiled / rusty) clip on a dark textured background 4618ms
+   ✓ global auto-initialization (no init guide) > finds the clip with strong glare (specular highlights) 4750ms
+   ✓ global auto-initialization (no init guide) > locks onto one of several clips in view, never on a mix of them 3567ms
+stdout | src/tracking/allTwins.test.ts > every twin locks from any angle (server bank) > BOOK-210-X-148-MM-5802A6
+BOOK-210-X-148-MM-5802A6
+  view 0: lock at frame 2, overlap with the true part 93.7 %
+  view 1: lock at frame 1, overlap with the true part 87.1 %
+  view 2: lock at frame 2, overlap with the true part 95.2 %
+  view 3: lock at frame 2, overlap with the true part 84.3 %
+  view 4: lock at frame 1, overlap with the true part 100.0 %
+
+stdout | src/tracking/allTwins.test.ts > every twin locks from any angle (server bank) > ERC-SOLIDWORKS-ECLIP
+ERC-SOLIDWORKS-ECLIP
+  view 0: lock at frame 1, overlap with the true part 99.6 %
+  view 1: lock at frame 1, overlap with the true part 99.7 %
+  view 2: lock at frame 1, overlap with the true part 99.8 %
+  view 3: lock at frame 1, overlap with the true part 99.9 %
+  view 4: lock at frame 1, overlap with the true part 99.7 %
+
+stdout | src/tracking/allTwins.test.ts > every twin locks from any angle (server bank) > ICF-TYPE-BOGIE-NOMINAL-SIMPLIFIE-C4FF69
+ICF-TYPE-BOGIE-NOMINAL-SIMPLIFIE-C4FF69
+  view 0: lock at frame 1, overlap with the true part 99.8 %
+  view 1: lock at frame 1, overlap with the true part 99.8 %
+  view 2: lock at frame 2, overlap with the true part 99.8 %
+  view 3: lock at frame 1, overlap with the true part 99.8 %
+  view 4: lock at frame 1, overlap with the true part 99.8 %
+
+stdout | src/tracking/allTwins.test.ts > every twin locks from any angle (server bank) > LHB-TYPE-COACH-NOMINAL-SIMPLIFIE-711E7B
+LHB-TYPE-COACH-NOMINAL-SIMPLIFIE-711E7B
+  view 0: lock at frame -1, overlap with the true part 0.0 %
+  view 1: lock at frame -1, overlap with the true part 0.0 %
+  view 2: lock at frame -1, overlap with the true part 0.0 %
+  view 3: lock at frame -1, overlap with the true part 0.0 %
+  view 4: lock at frame -1, overlap with the true part 0.0 %
+
+stdout | src/tracking/allTwins.test.ts > every twin locks from any angle (server bank) > PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908
+PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908
+  view 0: lock at frame 1, overlap with the true part 99.8 %
+  view 1: lock at frame 1, overlap with the true part 86.9 %
+  view 2: lock at frame 3, overlap with the true part 93.2 %
+  view 3: lock at frame 1, overlap with the true part 98.8 %
+  view 4: lock at frame 1, overlap with the true part 93.2 %
+
+stdout | src/tracking/allTwins.test.ts > every twin locks from any angle (server bank) > RAILPAD-GRSP-180-X-140-X-10-MM-N-4D4810
+RAILPAD-GRSP-180-X-140-X-10-MM-N-4D4810
+  view 0: lock at frame 2, overlap with the true part 99.9 %
+  view 1: lock at frame -1, overlap with the true part 0.0 %
+  view 2: lock at frame -1, overlap with the true part 0.0 %
+  view 3: lock at frame 1, overlap with the true part 92.9 %
+  view 4: lock at frame 1, overlap with the true part 83.4 %
+
+stdout | src/tracking/allTwins.test.ts > every twin locks from any angle (server bank) > WATER-BOTTLE-65-X-205-MM-895140
+WATER-BOTTLE-65-X-205-MM-895140
+  view 0: lock at frame 1, overlap with the true part 100.0 %
+  view 1: lock at frame 1, overlap with the true part 100.0 %
+  view 2: lock at frame 1, overlap with the true part 99.6 %
+  view 3: lock at frame 1, overlap with the true part 99.9 %
+  view 4: lock at frame 1, overlap with the true part 100.0 %
+
+ ✓ src/tracking/allTwins.test.ts (7 tests) 119137ms
+   ✓ every twin locks from any angle (server bank) > BOOK-210-X-148-MM-5802A6 15017ms
+   ✓ every twin locks from any angle (server bank) > ERC-SOLIDWORKS-ECLIP 10491ms
+   ✓ every twin locks from any angle (server bank) > ICF-TYPE-BOGIE-NOMINAL-SIMPLIFIE-C4FF69 16281ms
+   ✓ every twin locks from any angle (server bank) > LHB-TYPE-COACH-NOMINAL-SIMPLIFIE-711E7B 40083ms
+   ✓ every twin locks from any angle (server bank) > PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908 10223ms
+   ✓ every twin locks from any angle (server bank) > RAILPAD-GRSP-180-X-140-X-10-MM-N-4D4810 18486ms
+   ✓ every twin locks from any angle (server bank) > WATER-BOTTLE-65-X-205-MM-895140 8553ms
+
+ Test Files  19 passed | 4 skipped (23)
+      Tests  78 passed | 4 skipped (82)
+   Start at  15:19:27
+   Duration  119.99s (transform 1.37s, setup 0ms, collect 8.03s, tests 313.54s, environment 6ms, prepare 2.93s)
+

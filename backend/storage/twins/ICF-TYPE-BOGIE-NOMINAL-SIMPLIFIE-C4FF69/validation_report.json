@@ -1,0 +1,17 @@
+{
+ "product_code": "ICF-TYPE-BOGIE-NOMINAL-SIMPLIFIE-C4FF69",
+ "checks": {
+  "watertight": true,
+  "triangles": 4724,
+  "tracking_faces": 4724,
+  "silhouette_faces": 4000,
+  "crease_segments": 1916,
+  "extents_mm": [
+   3810.431,
+   2416.0,
+   1337.358
+  ],
+  "volume_mm3": 1158110469.2
+ },
+ "all_pass": true
+}

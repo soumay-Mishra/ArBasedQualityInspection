@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 PROJECT/src/frontend
+
+stdout | src/tracking/checkERC_ercReplay.test.ts > real video
+BANK built in 2748 ms
+while locked: median 31 ms/frame, p90 57 ms
+VIDEO thr 0.45: frames 224, first lock #1, tracked 215, degraded 8, not tracked 1; ms/frame median 31
+
+ ✓ src/tracking/checkERC_ercReplay.test.ts (1 test) 13694ms
+   ✓ real video 13693ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:21:19
+   Duration  14.59s (transform 277ms, setup 0ms, collect 331ms, tests 13.69s, environment 0ms, prepare 270ms)
+
+
+ RUN  v2.1.9 PROJECT/src/frontend
+
+stdout | src/tracking/checkERC_kit.test.ts > locks on real photos of the demo backgrounds
+photo 1: lock at frame -1 (281 ms/frame) inl 0.81 rms 0.88 mm sil 0.92 ext 0.89 clutter false
+photo 2: lock at frame 1 (53 ms/frame) AT LOCK inl 0.80 rms 0.85 mm sil 0.94 ext 0.77 clutter false peak 0.32 region 0.66 cov 0.93 init undefined
+photo 3: lock at frame -1 (380 ms/frame) inl 0.34 rms 1.10 mm sil 0.71 ext 1.44 clutter false
+photo 7: lock at frame 2 (37 ms/frame) AT LOCK inl 0.88 rms 0.58 mm sil 0.84 ext 0.37 clutter true peak 0.30 region undefined cov 0.96 init undefined
+
+ ✓ src/tracking/checkERC_kit.test.ts (1 test) 9100ms
+   ✓ locks on real photos of the demo backgrounds 9099ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:21:34
+   Duration  9.86s (transform 191ms, setup 0ms, collect 227ms, tests 9.10s, environment 0ms, prepare 327ms)
+

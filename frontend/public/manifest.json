@@ -1,0 +1,15 @@
+{
+  "short_name": "VisionInspect AR",
+  "name": "VisionInspect AR: e-Clip Digital Twin Inspection",
+  "description": "Marker-less AR inspection of the RDSO Elastic Rail Clip MK-V (T-5919) against its 3D digital twin",
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" }
+  ],
+  "start_url": "/#/",
+  "scope": "/",
+  "background_color": "#0a0e17",
+  "theme_color": "#0a0e17",
+  "display": "fullscreen",
+  "orientation": "landscape"
+}

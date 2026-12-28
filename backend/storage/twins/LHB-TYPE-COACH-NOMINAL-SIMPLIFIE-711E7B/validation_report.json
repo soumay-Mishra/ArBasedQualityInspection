@@ -1,0 +1,17 @@
+{
+ "product_code": "LHB-TYPE-COACH-NOMINAL-SIMPLIFIE-711E7B",
+ "checks": {
+  "watertight": true,
+  "triangles": 10076,
+  "tracking_faces": 10076,
+  "silhouette_faces": 4324,
+  "crease_segments": 4266,
+  "extents_mm": [
+   23540.0,
+   3240.0,
+   4039.858
+  ],
+  "volume_mm3": 219176321024.5
+ },
+ "all_pass": true
+}

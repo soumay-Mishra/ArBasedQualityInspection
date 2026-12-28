@@ -1,0 +1,420 @@
+{
+  "product_code": "ERC-SOLIDWORKS-ECLIP",
+  "drawing": "RDSO/T-5919 (Advance 11-11-98), Elastic Rail Clip MK-V with flat toe for 60 kg UIC / 52 kg rail sections, IRS T-31-1992",
+  "units": "mm",
+  "frame": "canonical twin frame (see manifest.json)",
+  "tolerance_policy": "T-5919 tolerances where printed; otherwise PROVISIONAL until RDSO/T-5920 / IRS T-31 values are supplied.",
+  "features": [
+    {
+      "id": "D-15",
+      "name": "Centre leg diameter C-D",
+      "type": "DIAMETER",
+      "nominal_mm": 20.64,
+      "tol_upper_mm": 0.2,
+      "tol_lower_mm": -0.15,
+      "tol_source": "T-5919 Note 3",
+      "anchor_mm": [
+        41.0,
+        10.32,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "method": "EDGE_PAIR_ACROSS_AXIS",
+        "search_len_mm": 14
+      },
+      "critical": true,
+      "drawing_view": "plan / notes",
+      "note": "Drawing Note 3: diameter of finished clip measured at the centre leg."
+    },
+    {
+      "id": "D-13",
+      "name": "Bar diameter A-B (end-A leg)",
+      "type": "DIAMETER",
+      "nominal_mm": 23.0,
+      "tol_upper_mm": 0.3,
+      "tol_lower_mm": -0.3,
+      "tol_source": "PROVISIONAL",
+      "anchor_mm": [
+        50.0,
+        16.4,
+        34.7
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "method": "EDGE_PAIR_ACROSS_AXIS",
+        "search_len_mm": 16
+      },
+      "critical": true,
+      "drawing_view": "plan / notes"
+    },
+    {
+      "id": "D-14",
+      "name": "Taper B-C diameter at B",
+      "type": "DIAMETER",
+      "nominal_mm": 23.0,
+      "tol_upper_mm": 0.3,
+      "tol_lower_mm": -0.3,
+      "tol_source": "PROVISIONAL",
+      "anchor_mm": [
+        89.7,
+        11.883,
+        -1.095
+      ],
+      "axis": [
+        0.886,
+        0.381,
+        -0.266
+      ],
+      "measure": {
+        "method": "EDGE_PAIR_ACROSS_AXIS",
+        "search_len_mm": 16
+      },
+      "critical": false,
+      "drawing_view": "plan",
+      "note": "Precision taper \u00d823 -> \u00d820.64 over 8 mm (hydro-copy turning)."
+    },
+    {
+      "id": "D-01",
+      "name": "Overall length (D face to heel)",
+      "type": "LINEAR",
+      "nominal_mm": 110.0,
+      "tol_upper_mm": 1.0,
+      "tol_lower_mm": -1.0,
+      "tol_source": "PROVISIONAL",
+      "anchor_mm": [
+        109.998,
+        23.748,
+        -9.634
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "method": "EXTREME_ALONG_AXIS",
+        "reference": "D_END_FACE_X0",
+        "outward": [
+          1,
+          0,
+          0
+        ],
+        "sense": 1,
+        "search_px": 14
+      },
+      "critical": true,
+      "drawing_view": "elevation"
+    },
+    {
+      "id": "D-05",
+      "name": "Overall height",
+      "type": "LINEAR",
+      "nominal_mm": 68.0,
+      "tol_upper_mm": 1.0,
+      "tol_lower_mm": -1.0,
+      "tol_source": "PROVISIONAL",
+      "anchor_mm": [
+        11.176,
+        67.997,
+        -10.075
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "measure": {
+        "method": "EXTREME_ALONG_AXIS",
+        "reference": "BASELINE_Y0",
+        "outward": [
+          0,
+          1,
+          0
+        ],
+        "sense": 1,
+        "search_px": 14
+      },
+      "critical": true,
+      "drawing_view": "side elevation"
+    },
+    {
+      "id": "D-06",
+      "name": "Heel arch top height",
+      "type": "LINEAR",
+      "nominal_mm": 50.5,
+      "tol_upper_mm": 1.0,
+      "tol_lower_mm": -1.0,
+      "tol_source": "PROVISIONAL",
+      "anchor_mm": [
+        80.671,
+        50.498,
+        -26.084
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "measure": {
+        "method": "EXTREME_ALONG_AXIS",
+        "reference": "BASELINE_Y0",
+        "outward": [
+          0,
+          1,
+          0
+        ],
+        "sense": 1,
+        "search_px": 14
+      },
+      "critical": false,
+      "drawing_view": "side elevation"
+    },
+    {
+      "id": "D-07",
+      "name": "Flat toe height",
+      "type": "LINEAR",
+      "nominal_mm": 21.2,
+      "tol_upper_mm": 1.0,
+      "tol_lower_mm": -1.0,
+      "tol_source": "PROVISIONAL",
+      "anchor_mm": [
+        41.8,
+        21.2,
+        -48.7
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "measure": {
+        "method": "EXTREME_ALONG_AXIS",
+        "reference": "BASELINE_Y0",
+        "outward": [
+          0,
+          -1,
+          0
+        ],
+        "sense": -1,
+        "search_px": 14
+      },
+      "critical": true,
+      "drawing_view": "side elevation",
+      "note": "Height of the toe contact face above the centre-leg underside; governs toe load."
+    },
+    {
+      "id": "D-08",
+      "name": "End-A underside height",
+      "type": "LINEAR",
+      "nominal_mm": 4.9,
+      "tol_upper_mm": 1.0,
+      "tol_lower_mm": -1.0,
+      "tol_source": "PROVISIONAL",
+      "anchor_mm": [
+        56.405,
+        4.904,
+        34.496
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "measure": {
+        "method": "EXTREME_ALONG_AXIS",
+        "reference": "BASELINE_Y0",
+        "outward": [
+          0,
+          -1,
+          0
+        ],
+        "sense": -1,
+        "search_px": 14
+      },
+      "critical": false,
+      "drawing_view": "side elevation"
+    },
+    {
+      "id": "D-09T",
+      "name": "Toe offset from centre leg",
+      "type": "LINEAR",
+      "nominal_mm": 48.7,
+      "tol_upper_mm": 1.0,
+      "tol_lower_mm": -1.0,
+      "tol_source": "PROVISIONAL",
+      "anchor_mm": [
+        41.8,
+        31.0,
+        -48.7
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "measure": {
+        "method": "CENTRE_SHIFT",
+        "reference": "CENTRE_LEG_AXIS",
+        "outward": [
+          0,
+          0,
+          -1
+        ],
+        "sense": 1,
+        "bar_diameter_mm": 23.0,
+        "search_len_mm": 8
+      },
+      "critical": true,
+      "drawing_view": "side elevation"
+    },
+    {
+      "id": "D-09A",
+      "name": "End-A offset from centre leg",
+      "type": "LINEAR",
+      "nominal_mm": 34.7,
+      "tol_upper_mm": 1.0,
+      "tol_lower_mm": -1.0,
+      "tol_source": "PROVISIONAL",
+      "anchor_mm": [
+        55.0,
+        16.4,
+        34.7
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "measure": {
+        "method": "CENTRE_SHIFT",
+        "reference": "CENTRE_LEG_AXIS",
+        "outward": [
+          0,
+          0,
+          1
+        ],
+        "sense": 1,
+        "bar_diameter_mm": 23.0,
+        "search_len_mm": 8
+      },
+      "critical": false,
+      "drawing_view": "side elevation"
+    },
+    {
+      "id": "D-02",
+      "name": "Toe centre line from D face",
+      "type": "LINEAR",
+      "nominal_mm": 41.8,
+      "tol_upper_mm": 1.0,
+      "tol_lower_mm": -1.0,
+      "tol_source": "PROVISIONAL",
+      "anchor_mm": [
+        41.8,
+        21.2,
+        -48.7
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "method": "NOT_OPTICALLY_OBSERVABLE",
+        "reason": "toe centre line is defined by the underside contact flat; not visible from above"
+      },
+      "critical": false,
+      "drawing_view": "elevation"
+    },
+    {
+      "id": "D-03",
+      "name": "Rear of outer arch to toe centre line",
+      "type": "LINEAR",
+      "nominal_mm": 42.5,
+      "tol_upper_mm": 1.0,
+      "tol_lower_mm": -1.0,
+      "tol_source": "PROVISIONAL",
+      "anchor_mm": [
+        -0.698,
+        55.64,
+        -17.917
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "method": "EXTREME_ALONG_AXIS",
+        "reference": "TOE_CENTRE_LINE",
+        "outward": [
+          -1,
+          0,
+          0
+        ],
+        "sense": 1,
+        "search_px": 14
+      },
+      "critical": false,
+      "drawing_view": "elevation"
+    },
+    {
+      "id": "D-16",
+      "name": "Flat toe length",
+      "type": "LINEAR",
+      "nominal_mm": 35.0,
+      "tol_upper_mm": 2.0,
+      "tol_lower_mm": -2.0,
+      "tol_source": "T-5919",
+      "anchor_mm": [
+        41.8,
+        21.2,
+        -48.7
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "measure": {
+        "method": "NOT_OPTICALLY_OBSERVABLE",
+        "reason": "contact flat is on the underside of the toe; inspect with the clip turned over or with the T-5920 gauge"
+      },
+      "critical": true,
+      "drawing_view": "plan"
+    },
+    {
+      "id": "D-17",
+      "name": "Flat toe width",
+      "type": "LINEAR",
+      "nominal_mm": 12.0,
+      "tol_upper_mm": 1.0,
+      "tol_lower_mm": -2.0,
+      "tol_source": "T-5919",
+      "anchor_mm": [
+        41.8,
+        21.2,
+        -48.7
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "measure": {
+        "method": "NOT_OPTICALLY_OBSERVABLE",
+        "reason": "contact flat is on the underside of the toe; inspect with the clip turned over or with the T-5920 gauge"
+      },
+      "critical": true,
+      "drawing_view": "plan"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "short_name": "VisionInspect AR",
+  "name": "VisionInspect OS — Industrial AR Inspection",
+  "description": "AI-Powered Augmented Reality Quality Inspection & Dimensional Metrology Platform",
+  "icons": [
+    {
+      "src": "/storage/drawings/elbow_page_1.png",
+      "type": "image/png",
+      "sizes": "192x192 512x512"
+    }
+  ],
+  "start_url": "/?mode=tablet",
+  "background_color": "#0a0e17",
+  "theme_color": "#00f3ff",
+  "display": "standalone",
+  "orientation": "any"
+}

@@ -1,0 +1,27 @@
+{
+  "elevation": {
+    "outline_points": 2329,
+    "outline_to_ink_mm": {
+      "median": 0.62,
+      "p90": 4.05,
+      "max": 6.4
+    }
+  },
+  "side": {
+    "outline_points": 2182,
+    "outline_to_ink_mm": {
+      "median": 0.78,
+      "p90": 3.52,
+      "max": 8.62
+    }
+  },
+  "plan": {
+    "outline_points": 3240,
+    "outline_to_ink_mm": {
+      "median": 1.89,
+      "p90": 4.74,
+      "max": 14.38
+    }
+  },
+  "note": "Drawing is NOT TO SCALE; each view is scaled from its own dimension lines. Distances are informative for undimensioned curves; dimensioned values are verified exactly in validation_report.json."
+}

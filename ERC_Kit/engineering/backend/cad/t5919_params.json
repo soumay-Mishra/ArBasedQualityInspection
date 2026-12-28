@@ -1,0 +1,149 @@
+{
+  "drawing": "RDSO/T-5919 (Advance 11-11-98), Elastic Rail Clip MK-V with flat toe for 60 kg UIC / 52 kg rail sections, IRS T-31-1992",
+  "source_file": "erc_cad.pdf",
+  "units": "mm",
+  "frame": {
+    "description": "X along the centre leg from the D end face (X=0) towards C and B; Y up, Y=0 = underside of the centre leg C-D (rail-seat baseline of the side elevation); Z = X x Y (right-handed): toe at Z=-48.7 (top of the plan view), end A at Z=+34.7.",
+    "handedness": "right"
+  },
+  "dimensions": {
+    "D01_overall_length_110": {
+      "value": 110.0,
+      "meaning": "D end face (X=0) to outermost surface of the heel loop (max X of solid)",
+      "view": "elevation",
+      "confidence": "high"
+    },
+    "D02_toe_cl_from_D_41_8": {
+      "value": 41.8,
+      "meaning": "D end face to toe centre line (X of toe lowest point)",
+      "view": "elevation",
+      "confidence": "medium"
+    },
+    "D03_toe_cl_from_back_42_5": {
+      "value": 42.5,
+      "meaning": "rearmost surface of the outer arch to toe centre line => rearmost surface at X = 41.8 - 42.5 = -0.7",
+      "view": "elevation",
+      "confidence": "medium"
+    },
+    "D04_54_plus_15": {
+      "value": [
+        54.0,
+        15.0
+      ],
+      "meaning": "D end face to start (X=54) and centre (X=69) of end A bar where it is cut",
+      "view": "elevation",
+      "confidence": "low"
+    },
+    "D05_overall_height_68": {
+      "value": 68.0,
+      "meaning": "baseline to top of the outer arch (max Y of solid)",
+      "view": "side elevation",
+      "confidence": "high"
+    },
+    "D06_heel_arch_top_50_5": {
+      "value": 50.5,
+      "meaning": "baseline to top of the inner (heel) arch between centre leg and toe",
+      "view": "side elevation",
+      "confidence": "medium"
+    },
+    "D07_toe_flat_21_2": {
+      "value": 21.2,
+      "meaning": "baseline to the flat toe contact face",
+      "view": "side elevation",
+      "confidence": "high"
+    },
+    "D08_end_A_underside_4_9": {
+      "value": 4.9,
+      "meaning": "baseline to underside of the end-A bar",
+      "view": "side elevation",
+      "confidence": "high"
+    },
+    "D09_end_A_offset_34_7": {
+      "value": 34.7,
+      "meaning": "centre leg axis to end-A bar axis, horizontal (Z = +34.7)",
+      "view": "side elevation",
+      "confidence": "high"
+    },
+    "D09_toe_offset_48_7": {
+      "value": 48.7,
+      "meaning": "centre leg axis to toe bar axis, horizontal (Z = -48.7)",
+      "view": "side elevation",
+      "confidence": "high"
+    },
+    "D10_D_to_B_90": {
+      "value": 90.0,
+      "meaning": "D end face to B (end of taper, start of \u00d823)",
+      "view": "plan",
+      "confidence": "high"
+    },
+    "D11_D_to_C_82": {
+      "value": 82.0,
+      "meaning": "D end face to C (start of taper)",
+      "view": "plan",
+      "confidence": "high"
+    },
+    "D12_taper_length_8": {
+      "value": 8.0,
+      "meaning": "taper C-B length",
+      "view": "plan",
+      "confidence": "high"
+    },
+    "D13_dia_AB_23": {
+      "value": 23.0,
+      "meaning": "bar diameter A to B",
+      "view": "notes",
+      "confidence": "high"
+    },
+    "D14_taper_BC": {
+      "value": [
+        23.0,
+        20.64
+      ],
+      "meaning": "precision taper \u00d823 -> \u00d820.64 over B-C",
+      "view": "notes",
+      "confidence": "high"
+    },
+    "D15_dia_CD_20_64": {
+      "value": 20.64,
+      "tol": [
+        0.2,
+        -0.15
+      ],
+      "meaning": "uniform centre-leg diameter C-D (Note 3)",
+      "view": "notes",
+      "confidence": "high"
+    },
+    "D16_flat_toe_width_35": {
+      "value": 35.0,
+      "tol": [
+        2.0,
+        -2.0
+      ],
+      "meaning": "length of the flat toe contact face along X",
+      "view": "plan",
+      "confidence": "high"
+    },
+    "D17_flat_toe_12": {
+      "value": 12.0,
+      "tol": [
+        1.0,
+        -2.0
+      ],
+      "meaning": "width of the flat toe contact face across the bar (Z)",
+      "view": "plan",
+      "confidence": "high"
+    }
+  },
+  "notes": [
+    "The sheet is marked NOT TO SCALE: measured px/mm varies by ~13% between and within views, so only dimensioned values are hard constraints.",
+    "Undimensioned curve shape (bend radii, arch paths) is traced from the three views and must be confirmed against physical clips (plan Phase 3.3).",
+    "Interpretations with confidence 'medium'/'low' need engineering confirmation against RDSO/T-5920 (inspection gauge) or a physical clip."
+  ],
+  "interpretations": {
+    "heel_bend_starts_at_C": "110.0 overall with a \u00d823 bar leaves 8.5 mm of axis travel beyond B (< bar radius), so the heel bend cannot start at B. The B-C taper is turned on straight bar stock before hot forming (hydro-copy turning, drawing notes), so it lies on the first 8 mm of the heel arc; the straight leg is D-C = 82. Heel bend axis radius solved to 16.5 mm.",
+    "toe_flat": "Planar cut at Y=21.2 under the toe; cut depth and toe curvature solved so the flat face measures 35 x 12 (D16, D17).",
+    "rear_of_outer_arch": "42.5 - 41.8 = 0.7: the outer arch protrudes 0.7 mm behind the D end face.",
+    "end_A": "End A bar runs along +X at Z=+34.7, underside 4.9 above the baseline (lowest near X=61), cut perpendicular at about X=69 (elevation 54 + 15).",
+    "plan_view_scale": "The plan view's heel loop is drawn ~13% larger than the 110.0 elevation dimension allows; the dimension governs."
+  }
+}

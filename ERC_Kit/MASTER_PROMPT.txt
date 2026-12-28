@@ -1,0 +1,7 @@
+Patch this existing VisionInspect repo in place. Read ERC_Kit/README.txt and QA.txt first. Run python ERC_Kit/apply_update.py from repo root. Merge conflicts manually, preserve local edits. No rewrite.
+
+Match the Twyn/suPAR workflow in youtu.be/3LNre4XQgps, youtu.be/IMc9LbTM_is and youtu.be/Ks7ZWoO4elc where observable. Keep Home, guided steps, pins, evidence and reports. Keep photo preview read-only. Use T5919 only for calibrated inspection. Never use 2D traces, guessed depth or stale poses for pass/fail.
+
+Fix remaining acquisition and drift in frontend/src/tracking, SessionScreen and TwinOverlay. Use one mm frame, timestamped camera intrinsics, crop/rotation mapping and rigid 6DoF poses. Check both ends, U opening and rear arm against visible contours. Reject flipped/partial poses. Prompt step-back on cropped views. Hide stale overlays and reacquire. Preserve gates. Keep View03 guides depth-tested and angle-limited.
+
+Run frontend npm test and npm run build, then python ERC_Kit/qa/replay.py. Compare against QA.txt. Test Android ARCore rotation, removal, re-entry, freeze/resume and false defects if connected. Report changed files, metrics and untested items only. Never claim parity without evidence.

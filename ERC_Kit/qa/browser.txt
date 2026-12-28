@@ -1,0 +1,13 @@
+editor OK
+[('manifest.json', 200), ('silhouette_bank.json', 200), ('tracking_model.json', 200), ('twin.glb', 200), ('silhouette_bank.bin', 200)] Not Tracked
+SEARCHING
+Visual only · measurements off
+Image-only mode
+LOCK
+ANGLE
+FREEZE
+FPS
+Centre the full clip · Leave a white margin
+Still searching? TAP the part on the screen
+canvases 2
+preview assets and read-only OK

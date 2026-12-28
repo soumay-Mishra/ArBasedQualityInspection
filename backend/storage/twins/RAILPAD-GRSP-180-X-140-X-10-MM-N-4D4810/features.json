@@ -1,0 +1,108 @@
+{
+ "product_code": "RAILPAD-GRSP-180-X-140-X-10-MM-N-4D4810",
+ "drawing": "Nominal geometry from published dimensions, simplified; NOT drawing-verified. Upload the official CAD for inspection.",
+ "units": "mm",
+ "frame": "canonical twin frame (see manifest.json)",
+ "tolerance_policy": "PROVISIONAL generic tolerances until the drawing tolerances are entered.",
+ "features": [
+  {
+   "id": "G-LEN",
+   "name": "Overall length (X)",
+   "type": "LINEAR",
+   "nominal_mm": 180.0,
+   "tol_upper_mm": 1.0,
+   "tol_lower_mm": -1.0,
+   "tol_source": "PROVISIONAL (generic twin default)",
+   "anchor_mm": [
+    90.0,
+    82.0,
+    -3.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "measure": {
+    "method": "EXTREME_ALONG_AXIS",
+    "reference": "MIN_X_FACE",
+    "outward": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "sense": 1,
+    "search_px": 14
+   },
+   "critical": false,
+   "drawing_view": "generic",
+   "note": "Generated from the CAD bounding geometry."
+  },
+  {
+   "id": "G-HGT",
+   "name": "Overall height (Y)",
+   "type": "LINEAR",
+   "nominal_mm": 164.0,
+   "tol_upper_mm": 1.0,
+   "tol_lower_mm": -1.0,
+   "tol_source": "PROVISIONAL (generic twin default)",
+   "anchor_mm": [
+    0.0,
+    164.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "measure": {
+    "method": "EXTREME_ALONG_AXIS",
+    "reference": "MIN_Y_FACE",
+    "outward": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "sense": 1,
+    "search_px": 14
+   },
+   "critical": false,
+   "drawing_view": "generic",
+   "note": "Generated from the CAD bounding geometry."
+  },
+  {
+   "id": "G-DEP",
+   "name": "Overall depth (Z)",
+   "type": "LINEAR",
+   "nominal_mm": 16.0,
+   "tol_upper_mm": 1.0,
+   "tol_lower_mm": -1.0,
+   "tol_source": "PROVISIONAL (generic twin default)",
+   "anchor_mm": [
+    0.0,
+    82.0,
+    8.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "measure": {
+    "method": "EXTREME_ALONG_AXIS",
+    "reference": "MIN_Z_FACE",
+    "outward": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "sense": 1,
+    "search_px": 14
+   },
+   "critical": false,
+   "drawing_view": "generic",
+   "note": "Generated from the CAD bounding geometry."
+  }
+ ]
+}

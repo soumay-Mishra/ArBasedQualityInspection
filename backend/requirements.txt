@@ -1,0 +1,25 @@
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+pydantic>=2.6.0
+pydantic-settings>=2.2.0
+sqlalchemy>=2.0.28
+aiosqlite>=0.20.0
+python-multipart>=0.0.9
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+numpy>=1.26.0
+scipy>=1.12.0
+opencv-python-headless>=4.9.0.80
+pillow>=10.2.0
+reportlab>=4.1.0
+httpx>=0.27.0
+pytest>=8.1.0
+pytest-asyncio>=0.23.0
+openpyxl>=3.1.0
+# twin build, mesh validation and DXF export (python -m backend.cad.build_twin_t5919)
+trimesh>=4.0
+manifold3d>=2.5
+shapely>=2.0
+ezdxf>=1.1
+PyMuPDF>=1.23
+# cadquery>=2.4   (B-Rep kernel; install separately, keep numpy==1.26.4)

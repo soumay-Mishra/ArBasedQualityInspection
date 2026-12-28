@@ -1,0 +1,179 @@
+{
+  "product_code": "ERC-SOLIDWORKS-ECLIP",
+  "name": "RDSO Elastic Rail Clip MK-V (RDSO/T-5919)",
+  "drawing": "RDSO/T-5919 (Advance 11-11-98), Elastic Rail Clip MK-V with flat toe for 60 kg UIC / 52 kg rail sections, IRS T-31-1992",
+  "drawing_file": "erc_cad.pdf",
+  "drawing_sha256": "ab0a713f4e7b1d14c997c99be85b6e6a83fc99d9c4778d5c29dd084adcf0c767",
+  "units": "mm",
+  "coordinate_system": "right_handed_y_up",
+  "frame": "X along the centre leg from the D end face (X=0) towards C and B; Y up, Y=0 = underside of the centre leg C-D (rail-seat baseline of the side elevation); Z = X x Y (right-handed): toe at Z=-48.7 (top of the plan view), end A at Z=+34.7.",
+  "t_source_to_canonical": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "files": {
+    "step": "T5919_twin.step",
+    "glb": "twin.glb",
+    "stl": "twin.stl",
+    "edges": "edges.json",
+    "tracking_model": "tracking_model.json",
+    "features": "features.json",
+    "validation": "validation_report.json"
+  },
+  "urls": {
+    "glb": "/storage/twins/ERC-SOLIDWORKS-ECLIP/twin.glb",
+    "edges": "/storage/twins/ERC-SOLIDWORKS-ECLIP/edges.json",
+    "tracking_model": "/storage/twins/ERC-SOLIDWORKS-ECLIP/tracking_model.json"
+  },
+  "bbox_mm": {
+    "min": [
+      -0.7,
+      -0.138,
+      -60.289
+    ],
+    "max": [
+      110.0,
+      68.0,
+      46.237
+    ],
+    "extents": [
+      110.7,
+      68.138,
+      106.526
+    ],
+    "source": "exact B-Rep bounding box"
+  },
+  "bar_diameter_mm": 23.0,
+  "leg_diameter_mm": 20.64,
+  "centreline_stations_mm": [
+    [
+      82.0,
+      10.32,
+      0.0
+    ],
+    [
+      90.2498,
+      12.1308,
+      -1.2679
+    ],
+    [
+      96.2891,
+      17.0778,
+      -4.7319
+    ],
+    [
+      98.4996,
+      23.8357,
+      -9.4638
+    ],
+    [
+      96.2891,
+      30.5935,
+      -14.1957
+    ],
+    [
+      86.0,
+      38.2593,
+      -22.0
+    ],
+    [
+      74.0,
+      37.8593,
+      -33.0
+    ],
+    [
+      59.4789,
+      32.9563,
+      -46.8
+    ],
+    [
+      41.2789,
+      31.1319,
+      -48.7
+    ],
+    [
+      27.4789,
+      32.2583,
+      -47.6
+    ],
+    [
+      14.1889,
+      44.0,
+      -38.0
+    ],
+    [
+      10.9889,
+      52.9906,
+      -25.0
+    ],
+    [
+      10.9889,
+      56.4906,
+      -9.0
+    ],
+    [
+      11.6889,
+      50.4906,
+      10.0
+    ],
+    [
+      14.6889,
+      37.0,
+      25.5
+    ],
+    [
+      25.0,
+      24.6565,
+      33.5
+    ],
+    [
+      42.0,
+      18.1565,
+      34.7
+    ],
+    [
+      61.0,
+      16.5565,
+      34.7
+    ],
+    [
+      69.0,
+      17.5565,
+      34.7
+    ],
+    [
+      76.9,
+      18.5065,
+      34.7
+    ]
+  ],
+  "sha256": {
+    "step": "02a3232b31a3b54abb8e7f1a53fd8507bc8d613025b937c045b2b322f5bb3f86",
+    "glb": "6084f128e181e61c5b43cce81cacb112dfc7d42e48ed4d2d3484425b823f590e"
+  },
+  "revision": "2.0.0",
+  "status": "DRAWING_CONFORMANT_PENDING_ENGINEERING_SIGNOFF",
+  "generated_at": "2026-12-08T06:07:41.169372+00:00"
+}

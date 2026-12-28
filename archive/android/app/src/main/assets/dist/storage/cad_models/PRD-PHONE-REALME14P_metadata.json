@@ -1,0 +1,78 @@
+{
+  "product_code": "PRD-PHONE-REALME14P",
+  "product_name": "Realme 14 Pro+ 5G Smartphone",
+  "part_number": "RMX5000-CHASSIS-ASSY",
+  "nominal_dimensions_mm": {
+    "length_overall": 163.51,
+    "width_overall": 77.34,
+    "thickness_body": 8.28,
+    "camera_dial_diameter": 54.0,
+    "camera_dial_protrusion": 3.82,
+    "screen_active_diagonal_inch": 6.78,
+    "corner_radius": 8.5,
+    "punch_hole_diameter": 3.2,
+    "lens_pcd": 31.0
+  },
+  "gdt_datum_system": {
+    "datum_A": "Front Display Glass Planar Surface (Flatness 0.05 mm)",
+    "datum_B": "Chassis Width Edge Perimeter (Profile 0.06 mm)",
+    "datum_C": "Chassis Thickness Midplane (Symmetry 0.04 mm)",
+    "datum_D": "Central Camera Dial Axis (True Position \u00d80.03 mm)"
+  },
+  "inspection_checkpoints": [
+    {
+      "checkpoint_id": "CP-01",
+      "name": "Chassis Overall Length",
+      "nominal_mm": 163.51,
+      "upper_tol_mm": 0.1,
+      "lower_tol_mm": -0.1,
+      "datum": "Datum [A]",
+      "critical": true
+    },
+    {
+      "checkpoint_id": "CP-02",
+      "name": "Chassis Overall Width",
+      "nominal_mm": 77.34,
+      "upper_tol_mm": 0.1,
+      "lower_tol_mm": -0.1,
+      "datum": "Datum [B]",
+      "critical": true
+    },
+    {
+      "checkpoint_id": "CP-03",
+      "name": "Chassis Body Thickness",
+      "nominal_mm": 8.28,
+      "upper_tol_mm": 0.08,
+      "lower_tol_mm": -0.08,
+      "datum": "Datum [C]",
+      "critical": true
+    },
+    {
+      "checkpoint_id": "CP-04",
+      "name": "Watch-Dial Camera Diameter",
+      "nominal_mm": 54.0,
+      "upper_tol_mm": 0.05,
+      "lower_tol_mm": -0.05,
+      "datum": "Datum [D]",
+      "critical": true
+    },
+    {
+      "checkpoint_id": "CP-05",
+      "name": "Camera Protrusion Height",
+      "nominal_mm": 3.82,
+      "upper_tol_mm": 0.05,
+      "lower_tol_mm": -0.05,
+      "datum": "Datum [A-D]",
+      "critical": true
+    },
+    {
+      "checkpoint_id": "CP-06",
+      "name": "Front Punch-Hole Diameter",
+      "nominal_mm": 3.2,
+      "upper_tol_mm": 0.03,
+      "lower_tol_mm": -0.03,
+      "datum": "Datum [A]",
+      "critical": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+feature_id,tol_upper_mm,tol_lower_mm,source,nominal_mm,note
+D-13,,,,23.0,Bar diameter A-B (end-A leg) (now provisional +0.3/-0.3)
+D-14,,,,23.0,Taper B-C diameter at B (now provisional +0.3/-0.3)
+D-01,,,,110.0,Overall length (D face to heel) (now provisional +1.0/-1.0)
+D-05,,,,68.0,Overall height (now provisional +1.0/-1.0)
+D-06,,,,50.5,Heel arch top height (now provisional +1.0/-1.0)
+D-07,,,,21.2,Flat toe height (now provisional +1.0/-1.0)
+D-08,,,,4.9,End-A underside height (now provisional +1.0/-1.0)
+D-09T,,,,48.7,Toe offset from centre leg (now provisional +1.0/-1.0)
+D-09A,,,,34.7,End-A offset from centre leg (now provisional +1.0/-1.0)
+D-02,,,,41.8,Toe centre line from D face (now provisional +1.0/-1.0)
+D-03,,,,42.5,Rear of outer arch to toe centre line (now provisional +1.0/-1.0)

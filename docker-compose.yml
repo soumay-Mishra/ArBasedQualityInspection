@@ -1,0 +1,31 @@
+# VisionInspect AR (single part: RDSO e-Clip, T-5919)
+# One backend, one SQLite database, one storage folder (backend/storage: twin assets, captures, calibrations).
+# Browsers only grant camera access over HTTPS (or localhost): put a TLS proxy in front of port 3000
+# for tablets, or use start_all.bat (Vite with the dev certificate) on the LAN.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: visioninspect-api
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=sqlite:////app/data/visioninspect.db
+      - SECRET_KEY=${SECRET_KEY:?set SECRET_KEY in .env}
+    volumes:
+      - ./backend/storage:/app/backend/storage
+      - db_data:/app/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: visioninspect-web
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:

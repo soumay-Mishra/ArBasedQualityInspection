@@ -1,0 +1,108 @@
+{
+ "product_code": "PSC-SLEEPER-BG-2750-MM-NOMINAL-A75908",
+ "drawing": "Nominal geometry from published dimensions, simplified; NOT drawing-verified. Upload the official CAD for inspection.",
+ "units": "mm",
+ "frame": "canonical twin frame (see manifest.json)",
+ "tolerance_policy": "PROVISIONAL generic tolerances until the drawing tolerances are entered.",
+ "features": [
+  {
+   "id": "G-LEN",
+   "name": "Overall length (X)",
+   "type": "LINEAR",
+   "nominal_mm": 2750.0,
+   "tol_upper_mm": 1.0,
+   "tol_lower_mm": -1.0,
+   "tol_source": "PROVISIONAL (generic twin default)",
+   "anchor_mm": [
+    1375.0,
+    125.0,
+    -12.5
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "measure": {
+    "method": "EXTREME_ALONG_AXIS",
+    "reference": "MIN_X_FACE",
+    "outward": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "sense": 1,
+    "search_px": 14
+   },
+   "critical": false,
+   "drawing_view": "generic",
+   "note": "Generated from the CAD bounding geometry."
+  },
+  {
+   "id": "G-HGT",
+   "name": "Overall height (Y)",
+   "type": "LINEAR",
+   "nominal_mm": 250.0,
+   "tol_upper_mm": 1.0,
+   "tol_lower_mm": -1.0,
+   "tol_source": "PROVISIONAL (generic twin default)",
+   "anchor_mm": [
+    0.0,
+    250.0,
+    -117.5
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "measure": {
+    "method": "EXTREME_ALONG_AXIS",
+    "reference": "MIN_Y_FACE",
+    "outward": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "sense": 1,
+    "search_px": 14
+   },
+   "critical": false,
+   "drawing_view": "generic",
+   "note": "Generated from the CAD bounding geometry."
+  },
+  {
+   "id": "G-DEP",
+   "name": "Overall depth (Z)",
+   "type": "LINEAR",
+   "nominal_mm": 235.0,
+   "tol_upper_mm": 1.0,
+   "tol_lower_mm": -1.0,
+   "tol_source": "PROVISIONAL (generic twin default)",
+   "anchor_mm": [
+    0.0,
+    125.0,
+    117.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "measure": {
+    "method": "EXTREME_ALONG_AXIS",
+    "reference": "MIN_Z_FACE",
+    "outward": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "sense": 1,
+    "search_px": 14
+   },
+   "critical": false,
+   "drawing_view": "generic",
+   "note": "Generated from the CAD bounding geometry."
+  }
+ ]
+}

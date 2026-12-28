@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TwynProjectPackageSpecification",
+  "description": "Standardized schema for .twynproj packages containing CAD digital twins, edge signatures, viewpoints, and GD&T metrology checkpoints for Visometry Twyn AR inspection.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_id",
+    "part_name",
+    "drawing_number",
+    "units",
+    "cad_model",
+    "edge_signature",
+    "viewpoints",
+    "checkpoints",
+    "inspection_criteria"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0.0", "2.0.0"]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$"
+    },
+    "part_name": {
+      "type": "string"
+    },
+    "drawing_number": {
+      "type": "string"
+    },
+    "units": {
+      "type": "string",
+      "enum": ["mm", "inch", "m"]
+    },
+    "bounding_box_mm": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "[width_x, length_y, height_z] bounding extents in mm"
+    },
+    "cad_model": {
+      "type": "object",
+      "required": ["glb_filename", "triangle_count", "vertex_count"],
+      "properties": {
+        "glb_filename": { "type": "string" },
+        "triangle_count": { "type": "integer", "maximum": 60000 },
+        "vertex_count": { "type": "integer" },
+        "coordinate_convention": { "type": "string", "enum": ["Y_UP", "Z_UP"] },
+        "file_hash_sha256": { "type": "string" }
+      }
+    },
+    "edge_signature": {
+      "type": "object",
+      "required": ["wireframe_glb", "dihedral_threshold_deg"],
+      "properties": {
+        "wireframe_glb": { "type": "string" },
+        "dihedral_threshold_deg": { "type": "number", "default": 30.0 },
+        "edge_segments_count": { "type": "integer" },
+        "contour_points_json": { "type": "string" }
+      }
+    },
+    "viewpoints": {
+      "type": "array",
+      "description": "Standardized camera viewpoints for operator guidance and Fast-Snap initial alignment",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "camera_position", "camera_target", "silhouette_guide_id"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "camera_position": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "camera_target": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "silhouette_guide_id": { "type": "string" },
+          "recommended_lighting": { "type": "string" }
+        }
+      }
+    },
+    "checkpoints": {
+      "type": "array",
+      "description": "3D Check & Remark inspection pins placed directly on the CAD mesh",
+      "items": {
+        "type": "object",
+        "required": ["id", "feature_name", "type", "nominal_value", "upper_tolerance", "lower_tolerance", "position_3d"],
+        "properties": {
+          "id": { "type": "string" },
+          "feature_name": { "type": "string" },
+          "type": { "type": "string", "enum": ["DIAMETER", "LINEAR", "RADIUS", "ANGLE", "PROFILE", "SURFACE"] },
+          "nominal_value": { "type": "number" },
+          "upper_tolerance": { "type": "number" },
+          "lower_tolerance": { "type": "number" },
+          "unit": { "type": "string", "default": "mm" },
+          "position_3d": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "normal_vector": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "cad_datum": { "type": "string" },
+          "is_critical": { "type": "boolean", "default": true }
+        }
+      }
+    },
+    "inspection_criteria": {
+      "type": "object",
+      "properties": {
+        "max_allowable_surface_defect_mm": { "type": "number", "default": 0.5 },
+        "confidence_threshold": { "type": "number", "default": 0.85 },
+        "require_all_viewpoints": { "type": "boolean", "default": true }
+      }
+    }
+  }
+}

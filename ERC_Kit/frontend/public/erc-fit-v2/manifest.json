@@ -1,0 +1,35 @@
+{
+  "product_code": "ERC-PHOTO-V2",
+  "name": "ERC photo reference",
+  "drawing": "Approximate visual fit only",
+  "drawing_file": "",
+  "units": "mm",
+  "coordinate_system": "right_handed_y_up",
+  "frame": "Nominal ERC coordinate frame",
+  "files": {},
+  "urls": {
+    "glb": "/erc-fit-v2/twin.glb",
+    "edges": "/erc-fit-v2/edges.json",
+    "tracking_model": "/erc-fit-v2/tracking_model.json"
+  },
+  "bbox_mm": {
+    "min": [
+      -3.01539,
+      -2.17048,
+      -58.75581
+    ],
+    "max": [
+      104.83819,
+      66.27794,
+      49.50553
+    ],
+    "extents": [
+      107.85358,
+      68.44842,
+      108.26133999999999
+    ],
+    "source": "photo_fit"
+  },
+  "revision": "2",
+  "status": "VISUAL_ONLY"
+}

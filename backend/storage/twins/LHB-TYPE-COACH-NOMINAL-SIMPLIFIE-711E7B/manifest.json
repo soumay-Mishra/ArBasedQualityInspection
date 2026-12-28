@@ -1,0 +1,90 @@
+{
+  "product_code": "LHB-TYPE-COACH-NOMINAL-SIMPLIFIE-711E7B",
+  "name": "LHB-type coach (nominal, simplified)",
+  "drawing": "Nominal geometry from published dimensions, simplified; NOT drawing-verified. Upload the official CAD for inspection.",
+  "part_class": "Coach",
+  "source": {
+    "file": "coach.step",
+    "format": "STEP / IGES B-Rep",
+    "units": "mm"
+  },
+  "units": "mm",
+  "coordinate_system": "right_handed_y_up",
+  "frame": "Canonical: millimetres, Y up, part resting on Y = 0, centred in X and Z.",
+  "t_source_to_canonical": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      -0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      1620.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -2020.0711
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "files": {
+    "glb": "twin.glb",
+    "stl": "twin.stl",
+    "edges": "edges.json",
+    "tracking_model": "tracking_model.json",
+    "features": "features.json",
+    "validation": "validation_report.json"
+  },
+  "urls": {
+    "glb": "/storage/twins/LHB-TYPE-COACH-NOMINAL-SIMPLIFIE-711E7B/twin.glb",
+    "edges": "/storage/twins/LHB-TYPE-COACH-NOMINAL-SIMPLIFIE-711E7B/edges.json",
+    "tracking_model": "/storage/twins/LHB-TYPE-COACH-NOMINAL-SIMPLIFIE-711E7B/tracking_model.json",
+    "stl": "/storage/twins/LHB-TYPE-COACH-NOMINAL-SIMPLIFIE-711E7B/twin.stl"
+  },
+  "bbox_mm": {
+    "min": [
+      -11770.0,
+      0.0,
+      -2019.929
+    ],
+    "max": [
+      11770.0,
+      3240.0,
+      2019.929
+    ],
+    "size": [
+      23540.0,
+      3240.0,
+      4039.858
+    ]
+  },
+  "triangles": 10076,
+  "recommended_viewpoint": {
+    "azimuth_deg": 35.0,
+    "elevation_deg": 35.0,
+    "distance_mm": 33744.1,
+    "roll_deg": 0.0,
+    "target_mm": [
+      0.0,
+      1620.0,
+      -0.0
+    ]
+  },
+  "status": "GENERATED_FROM_CAD",
+  "built_at": "2026-12-16T18:20:23+00:00",
+  "silhouette_bank": {
+    "views": 648,
+    "d0": 49093.1,
+    "bytes": 5971968
+  }
+}

@@ -1,0 +1,87 @@
+{
+ "product_code": "WATER-BOTTLE-65-X-205-MM-895140",
+ "name": "Water bottle 65 x 205 mm",
+ "drawing": "Demo bottle from a 2D DXF half-profile (revolved)",
+ "part_class": "Bottle",
+ "source": {
+  "file": "bottle.dxf",
+  "format": "2D DXF profile",
+  "units": "mm",
+  "dxf_mode": "revolve",
+  "thickness_mm": 10.0
+ },
+ "units": "mm",
+ "coordinate_system": "right_handed_y_up",
+ "frame": "Canonical: millimetres, Y up, part resting on Y = 0, centred in X and Z.",
+ "t_source_to_canonical": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   -0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   -0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "files": {
+  "glb": "twin.glb",
+  "stl": "twin.stl",
+  "edges": "edges.json",
+  "tracking_model": "tracking_model.json",
+  "features": "features.json",
+  "validation": "validation_report.json"
+ },
+ "urls": {
+  "glb": "/storage/twins/WATER-BOTTLE-65-X-205-MM-895140/twin.glb",
+  "edges": "/storage/twins/WATER-BOTTLE-65-X-205-MM-895140/edges.json",
+  "tracking_model": "/storage/twins/WATER-BOTTLE-65-X-205-MM-895140/tracking_model.json",
+  "stl": "/storage/twins/WATER-BOTTLE-65-X-205-MM-895140/twin.stl"
+ },
+ "bbox_mm": {
+  "min": [
+   -32.5,
+   -0.0,
+   -32.5
+  ],
+  "max": [
+   32.5,
+   205.0,
+   32.5
+  ],
+  "size": [
+   65.0,
+   205.0,
+   65.0
+  ]
+ },
+ "triangles": 1344,
+ "recommended_viewpoint": {
+  "azimuth_deg": 35.0,
+  "elevation_deg": 35.0,
+  "distance_mm": 381.9,
+  "roll_deg": 0.0,
+  "target_mm": [
+   0.0,
+   102.5,
+   0.0
+  ]
+ },
+ "status": "GENERATED_FROM_CAD",
+ "built_at": "2026-12-09T05:51:56+00:00"
+}

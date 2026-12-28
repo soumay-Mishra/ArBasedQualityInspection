@@ -1,0 +1,17 @@
+{
+ "product_code": "BOOK-210-X-148-MM-5802A6",
+ "checks": {
+  "watertight": true,
+  "triangles": 12,
+  "tracking_faces": 12,
+  "silhouette_faces": 12,
+  "crease_segments": 12,
+  "extents_mm": [
+   210.0,
+   20.0,
+   148.0
+  ],
+  "volume_mm3": 621600.0
+ },
+ "all_pass": true
+}

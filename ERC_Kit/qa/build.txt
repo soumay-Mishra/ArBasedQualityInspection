@@ -1,0 +1,22 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ar-visioninspect-ai-frontend@1.0.0 build
+> tsc && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 1520 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                    1.31 kB │ gzip:   0.62 kB
+dist/assets/silhouetteBank.worker-DNaDdGKk.js      5.72 kB
+dist/assets/tracker.worker-B-QTmsjP.js            46.13 kB
+dist/assets/pdf.worker.min-yatZIOMy.mjs        1,375.84 kB
+dist/assets/index-B-agXMm5.css                    28.80 kB │ gzip:   6.01 kB
+dist/assets/index-BXFf2GBF.js                  1,378.65 kB │ gzip: 387.84 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.08s

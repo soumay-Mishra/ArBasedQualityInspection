@@ -1,0 +1,129 @@
+{
+  "frontend/public/erc-fit-v2/edges.json": {
+    "before": [
+      null,
+      "c01b4ac93f4932215316ae785dd0ab8e353dd5261451db77548b2bc3c054b1cc"
+    ],
+    "after": "c01b4ac93f4932215316ae785dd0ab8e353dd5261451db77548b2bc3c054b1cc"
+  },
+  "frontend/public/erc-fit-v2/manifest.json": {
+    "before": [
+      null,
+      "5f02127a99e118420ff5eb408a9fca5f5dcb2da6e0f4e67fedecb8c3a5e83aa2"
+    ],
+    "after": "5f02127a99e118420ff5eb408a9fca5f5dcb2da6e0f4e67fedecb8c3a5e83aa2"
+  },
+  "frontend/public/erc-fit-v2/silhouette_bank.bin": {
+    "before": [
+      null,
+      "f86d50272a112aae6e0345e341fe06d02d56827892d20dd6f556c117ebb3d62c"
+    ],
+    "after": "f86d50272a112aae6e0345e341fe06d02d56827892d20dd6f556c117ebb3d62c"
+  },
+  "frontend/public/erc-fit-v2/silhouette_bank.json": {
+    "before": [
+      null,
+      "f219727eae481b13468ecdbe7212b48a4e0b4a8b821e631c9125ddd5b5223c61"
+    ],
+    "after": "f219727eae481b13468ecdbe7212b48a4e0b4a8b821e631c9125ddd5b5223c61"
+  },
+  "frontend/public/erc-fit-v2/tracking_model.json": {
+    "before": [
+      null,
+      "9d44737730bd8661b6e2243e102e95959e5c6dd07368812ec7563d0a22eaef87"
+    ],
+    "after": "9d44737730bd8661b6e2243e102e95959e5c6dd07368812ec7563d0a22eaef87"
+  },
+  "frontend/public/erc-fit-v2/twin.glb": {
+    "before": [
+      null,
+      "4a2af72c42b8d24acda1cf6475fdacfb350aed15202fcfd915f5a2be8e38558b"
+    ],
+    "after": "4a2af72c42b8d24acda1cf6475fdacfb350aed15202fcfd915f5a2be8e38558b"
+  },
+  "frontend/src/screens/HomeScreen.tsx": {
+    "before": [
+      "2114a45c2fb8ff040b73f8ea14bd8f8b92fd035eb5d7fdb208e0df2be1c5fbfd",
+      "15ee49f639d4457f5c2455619ba47304dea87853de8845d5b2955281632c748e"
+    ],
+    "after": "5e102f7943b30ec13eb6fcb77924d6d98a74877536081b98a312f8e8f7f1b1c5"
+  },
+  "frontend/src/screens/session/SessionScreen.tsx": {
+    "before": [
+      "2570d8757f29f7ce698144870c63df29cded5f40ede9b8ec68a1a2f3c4b3946b",
+      "07870627c658b267f15263d19ff3a958acd31e2e938c18675fc9132a9754cd51",
+      "4dfd73f9c280b826e15eba589b76f385aed5edaf85fc91a342257217f4e83fb4",
+      "2ce6f7438a854456c8004772fc4a7f4316616ed225e34a85871dc56b9efe9f73"
+    ],
+    "after": "2c16790bab11b3ad50610327cf31ac7aa3e11d6dd6f07146f77a87b64e61d319"
+  },
+  "frontend/src/tracking/inspectionGuard.test.ts": {
+    "before": [
+      null,
+      "962f0495b831eb3b369e27d9e2b9c34d508101d5ad681176891f8a2a7a61af50"
+    ],
+    "after": "962f0495b831eb3b369e27d9e2b9c34d508101d5ad681176891f8a2a7a61af50"
+  },
+  "frontend/src/tracking/inspectionGuard.ts": {
+    "before": [
+      null,
+      "aa1942ddaa075fd9523a59cbc9963201d4022391d6c4fcf29f2beb51d57bc270"
+    ],
+    "after": "aa1942ddaa075fd9523a59cbc9963201d4022391d6c4fcf29f2beb51d57bc270"
+  },
+  "frontend/src/tracking/modelTracker.ts": {
+    "before": [
+      "c513682f4c7017e47aac7ae6296004cac3a0aed0dcb8aad86f8c2f5f333d1655",
+      "755ae13f7fb05851b11b38095f3df2a8b7a812fb641978952aacb82e25ed05d9"
+    ],
+    "after": "755ae13f7fb05851b11b38095f3df2a8b7a812fb641978952aacb82e25ed05d9"
+  },
+  "frontend/src/tracking/nativeAr.ts": {
+    "before": [
+      "850b573931c90cd16558f407983627c5be0a5deb57819280190603c8d3a20b91",
+      "4d7b414f4997a62f3ef173f374775a740f6ba4c89f6a0fab2c9c523293a15f2b"
+    ],
+    "after": "4d7b414f4997a62f3ef173f374775a740f6ba4c89f6a0fab2c9c523293a15f2b"
+  },
+  "frontend/src/tracking/registration.ts": {
+    "before": [
+      "a39ca6166f362f3afdaf638d467ddd7b68d48aa5d7e58ebd13eddf94810a7926",
+      "8202dda9273eef947de809b2e5fefe750347706ab4ed1612d643b1bda4504162"
+    ],
+    "after": "8202dda9273eef947de809b2e5fefe750347706ab4ed1612d643b1bda4504162"
+  },
+  "frontend/src/tracking/silhouetteInit.ts": {
+    "before": [
+      "7d1109032116096c51327fcb538cfa4e6a404efe660ca0de408a70add398c4c8",
+      "a6587b7e34a254caff8e7b6e8121a6ddadb7a3395099e7f9ebc7b2a7d0a13088",
+      "e8f22980863f0bed25657c15538561a5cc22e0efcdc828c3e548478a28d959fe"
+    ],
+    "after": "e8f22980863f0bed25657c15538561a5cc22e0efcdc828c3e548478a28d959fe"
+  },
+  "frontend/src/tracking/tracker.worker.ts": {
+    "before": [
+      "0fa13fdbc9b02e70b2e58cd54ade6b9f49f802ccdbb90eade9da1327d8d5a6a7",
+      "008becd624c90e61a4102e4d2e95c6b694292d0c784eb11e9aa9cc1f4447924e",
+      "57b174413f486a713f7969179da48a7b532145a604422e2fca433af2d7827cb2"
+    ],
+    "after": "57b174413f486a713f7969179da48a7b532145a604422e2fca433af2d7827cb2"
+  },
+  "frontend/public/erc-fit-v2/approved.html": {
+    "before": [
+      null
+    ],
+    "after": "287fbc46a213e75a4095d814eb6e5ad3b0437b3453db3afd1ba80569a729a85a"
+  },
+  "frontend/src/components/TwinOverlay.tsx": {
+    "before": [
+      "9d6db9b26cdbff8ceb44a681ef67e66f5efea26d02c5d8f60cb46350ddf51e87"
+    ],
+    "after": "f142d9f0bedea3b55ebb36436bbf73b8ea4a75e67b6a267dfbf3982e63d4d3da"
+  },
+  "frontend/src/components/ercView03.json": {
+    "before": [
+      null
+    ],
+    "after": "c01d6d5158da9de64d6cf28ee908aedaaf7e786fb2c4e9e570b32aa715ad9b9f"
+  }
+}

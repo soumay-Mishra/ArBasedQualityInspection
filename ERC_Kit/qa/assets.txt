@@ -1,0 +1,12 @@
+STEP True 1 139354.31447356896
+ERC-SOLIDWORKS-ECLIP 75114 triangles, mm [110.69626   68.135284 106.522484]
+mesh 10002 20000
+mesh 2002 4000
+bank 1492992
+erc-fit-v2 75114 triangles, mm [107.8539    68.451164 108.25719 ]
+mesh 10002 20000
+mesh 2002 4000
+bank 1492992
+guides 823 pose fit 0.9495174551177056
+Updated 18 files. Backup: /tmp/tmpnp6lktap/ERC_backup_20261218_152025
+clean project, conflict rejection, backup and repeat install OK

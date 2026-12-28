@@ -1,0 +1,241 @@
+{
+  "source_drawing": "erc_cad.pdf (RDSO/T-5919, NOT TO SCALE)",
+  "units": "mm",
+  "authoritative_geometry": "backend/storage/twins/ERC-SOLIDWORKS-ECLIP/T5919_twin.step (exact B-Rep)",
+  "dimensions_mm": {
+    "X": 110.7001,
+    "Y": 68.1377,
+    "Z": 106.5259
+  },
+  "brep_bbox": {
+    "min": [
+      -0.7000919192228892,
+      -0.13772150510121736,
+      -60.28889257633151
+    ],
+    "max": [
+      110.00000495820159,
+      68.00000880264774,
+      46.23703207039603
+    ]
+  },
+  "brep_volume_mm3": 139354.31,
+  "brep_surface_area_mm2": 25656.81,
+  "mesh": {
+    "triangles": 75114,
+    "vertices": 37559,
+    "triangle_range": [
+      50000,
+      100000
+    ],
+    "surface_area_mm2": 25643.63,
+    "volume_mm3": 139205.8,
+    "brep_volume_mm3": 139354.31,
+    "volume_deviation_rel": 0.001066,
+    "bbox_mm": {
+      "min": [
+        -0.6982,
+        -0.1385,
+        -60.2871
+      ],
+      "max": [
+        109.9981,
+        67.9968,
+        46.2354
+      ]
+    },
+    "bbox_max_deviation_from_brep_mm": 0.0032,
+    "connected_components": 1,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "self_intersecting_pairs": 0,
+    "self_intersection_examples": [],
+    "manifold3d_status": "NoError",
+    "checks": {
+      "triangle_count_in_range": true,
+      "watertight": true,
+      "winding_consistent": true,
+      "outward_normals": true,
+      "single_component": true,
+      "no_degenerate_faces": true,
+      "no_duplicate_faces": true,
+      "no_self_intersections": true,
+      "manifold3d_valid": true,
+      "bbox_within_0_05mm_of_brep": true,
+      "volume_within_0_5pct_of_brep": true
+    },
+    "all_pass": true,
+    "method": "analytic tube triangulation, 148 segments around the bar, adaptive ring spacing (chord <= 0.01 mm around, <= 0.02 mm along)"
+  },
+  "drawing_checks": {
+    "D01_overall_length_110": {
+      "expected": 110.0,
+      "measured": 110.0,
+      "deviation": 0.0,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D02_toe_cl_from_D_41_8": {
+      "expected": 41.8,
+      "measured": 41.822,
+      "deviation": 0.022,
+      "tolerance": 0.1,
+      "pass": true
+    },
+    "D03_rearmost_surface_x": {
+      "expected": -0.7,
+      "measured": -0.7,
+      "deviation": -0.0,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D03_rear_of_arch_to_toe_cl_42_5": {
+      "expected": 42.5,
+      "measured": 42.522,
+      "deviation": 0.022,
+      "tolerance": 0.1,
+      "pass": true
+    },
+    "D04_end_A_cut_start_54": {
+      "expected": 54.0,
+      "measured": 54.054,
+      "deviation": 0.054,
+      "tolerance": 0.1,
+      "pass": true
+    },
+    "D04_end_A_cut_tip_54_plus_15": {
+      "expected": 69.0,
+      "measured": 69.043,
+      "deviation": 0.043,
+      "tolerance": 0.1,
+      "pass": true
+    },
+    "D05_overall_height_68": {
+      "expected": 68.0,
+      "measured": 68.0,
+      "deviation": 0.0,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D06_heel_arch_top_50_5": {
+      "expected": 50.5,
+      "measured": 50.498,
+      "deviation": -0.002,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D07_toe_flat_21_2": {
+      "expected": 21.2,
+      "measured": 21.2,
+      "deviation": 0.0,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D08_end_A_underside_4_9": {
+      "expected": 4.9,
+      "measured": 4.904,
+      "deviation": 0.004,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D09_toe_axis_z": {
+      "expected": -48.7,
+      "measured": -48.7,
+      "deviation": 0.0,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D09_end_A_axis_z": {
+      "expected": 34.7,
+      "measured": 34.7,
+      "deviation": 0.0,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D10_D_to_B_90": {
+      "expected": 90.0,
+      "measured": 90.0,
+      "deviation": 0.0,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D11_D_to_C_82": {
+      "expected": 82.0,
+      "measured": 82.0,
+      "deviation": 0.0,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D12_taper_length_8": {
+      "expected": 8.0,
+      "measured": 8.0,
+      "deviation": 0.0,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D14_dia_at_C": {
+      "expected": 20.64,
+      "measured": 20.637,
+      "deviation": -0.003,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D13_dia_AB_23": {
+      "expected": 23.0,
+      "measured": 22.993,
+      "deviation": -0.007,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D15_dia_CD_20_64": {
+      "expected": 20.64,
+      "measured": 20.637,
+      "deviation": -0.003,
+      "tolerance": 0.05,
+      "pass": true
+    },
+    "D16_flat_toe_length_35": {
+      "expected": 35.0,
+      "measured": 34.932,
+      "deviation": -0.068,
+      "tolerance": 0.1,
+      "pass": true
+    },
+    "D17_flat_toe_width_12": {
+      "expected": 12.0,
+      "measured": 12.088,
+      "deviation": 0.088,
+      "tolerance": 0.1,
+      "pass": true
+    }
+  },
+  "feasibility": {
+    "min_axis_bend_radius_mm": {
+      "measured": 15.17,
+      "required_min": 13.5,
+      "pass": true
+    },
+    "min_bar_to_bar_axis_distance_mm": {
+      "measured": 36.05,
+      "required_min": 23.0,
+      "pass": true
+    },
+    "min_bar_to_leg_axis_distance_mm": {
+      "measured": 35.22,
+      "required_min": 21.82,
+      "pass": true
+    }
+  },
+  "dxf": {
+    "file": "output/cad/reconstructed.dxf",
+    "visible_polylines": 96,
+    "hidden_polylines": 55,
+    "dimensions": 14
+  },
+  "unresolved_drawing_constraints": [
+    "Undimensioned bend shapes (outer arch, heel loop, toe bend, end-A run) are traced from the NOT-TO-SCALE views; extremes are fixed by the dimensions.",
+    "Tolerances not printed on T-5919 are PROVISIONAL until RDSO/T-5920 / IRS T-31 are supplied.",
+    "Interpretations (heel bend starts at C; end-A oblique cut 54 -> 69) need engineering confirmation."
+  ],
+  "all_pass": true
+}

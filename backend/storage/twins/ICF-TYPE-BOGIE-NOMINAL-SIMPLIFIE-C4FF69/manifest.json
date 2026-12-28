@@ -1,0 +1,90 @@
+{
+  "product_code": "ICF-TYPE-BOGIE-NOMINAL-SIMPLIFIE-C4FF69",
+  "name": "ICF-type bogie (nominal, simplified)",
+  "drawing": "Nominal geometry from published dimensions, simplified; NOT drawing-verified. Upload the official CAD for inspection.",
+  "part_class": "Bogie",
+  "source": {
+    "file": "bogie.step",
+    "format": "STEP / IGES B-Rep",
+    "units": "mm"
+  },
+  "units": "mm",
+  "coordinate_system": "right_handed_y_up",
+  "frame": "Canonical: millimetres, Y up, part resting on Y = 0, centred in X and Z.",
+  "t_source_to_canonical": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      -0.284354
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      1208.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -668.8211
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "files": {
+    "glb": "twin.glb",
+    "stl": "twin.stl",
+    "edges": "edges.json",
+    "tracking_model": "tracking_model.json",
+    "features": "features.json",
+    "validation": "validation_report.json"
+  },
+  "urls": {
+    "glb": "/storage/twins/ICF-TYPE-BOGIE-NOMINAL-SIMPLIFIE-C4FF69/twin.glb",
+    "edges": "/storage/twins/ICF-TYPE-BOGIE-NOMINAL-SIMPLIFIE-C4FF69/edges.json",
+    "tracking_model": "/storage/twins/ICF-TYPE-BOGIE-NOMINAL-SIMPLIFIE-C4FF69/tracking_model.json",
+    "stl": "/storage/twins/ICF-TYPE-BOGIE-NOMINAL-SIMPLIFIE-C4FF69/twin.stl"
+  },
+  "bbox_mm": {
+    "min": [
+      -1905.216,
+      0.0,
+      -668.679
+    ],
+    "max": [
+      1905.216,
+      2416.0,
+      668.679
+    ],
+    "size": [
+      3810.431,
+      2416.0,
+      1337.358
+    ]
+  },
+  "triangles": 4724,
+  "recommended_viewpoint": {
+    "azimuth_deg": 35.0,
+    "elevation_deg": 35.0,
+    "distance_mm": 6588.2,
+    "roll_deg": 0.0,
+    "target_mm": [
+      0.0,
+      1208.0,
+      0.0
+    ]
+  },
+  "status": "GENERATED_FROM_CAD",
+  "built_at": "2026-12-16T18:19:14+00:00",
+  "silhouette_bank": {
+    "views": 648,
+    "d0": 9303.8,
+    "bytes": 5971968
+  }
+}

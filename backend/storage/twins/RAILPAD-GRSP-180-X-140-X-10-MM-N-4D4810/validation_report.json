@@ -1,0 +1,17 @@
+{
+ "product_code": "RAILPAD-GRSP-180-X-140-X-10-MM-N-4D4810",
+ "checks": {
+  "watertight": true,
+  "triangles": 420,
+  "tracking_faces": 420,
+  "silhouette_faces": 420,
+  "crease_segments": 252,
+  "extents_mm": [
+   180.0,
+   164.0,
+   16.0
+  ],
+  "volume_mm3": 249521.8
+ },
+ "all_pass": true
+}

@@ -21,7 +21,7 @@ import { ImuPredictor } from '../../tracking/imuPredictor';
 import { normalizeLighting } from '../../utils/lighting';
 import { XrCameraSession, XrIntrinsics, rigidInverse } from '../../tracking/xrSession';
 import { NativeArSession } from '../../tracking/nativeAr';
-import { WorldPoseFuser } from '../../tracking/worldFusion';
+import { WorldPoseFuser, vioJump } from '../../tracking/worldFusion';
 import { chooseZoom } from '../../tracking/zoomPolicy';
 import { AutoCalibrationState, CalibrationSource, CameraAutoCalibrator, FocalRefiner } from '../../utils/autoCalibration';
 import { RegistrationController, RegistrationState } from '../../tracking/registration';
@@ -157,6 +157,10 @@ export const SessionScreen: React.FC<SessionScreenProps> = ({ sessionUid, onHome
   const xrCanvasRef = useRef<HTMLCanvasElement>(document.createElement('canvas'));   // last camera image (track size)
   const xrWorldCamRef = useRef<Mat4 | null>(null);       // camera pose of the image in xrCanvas
   const xrWorldNowRef = useRef<Mat4 | null>(null);       // camera pose of the current display frame
+  const xrLastSentTRef = useRef(0);
+  const kProbeRef = useRef(0);
+  const jobIdRef = useRef(0);                 // id of the newest tracker job (stale replies are dropped)
+  const vioBadUntilRef = useRef(0);           // ARCore position jumping (featureless scene): no world anchoring until then
   const xrLastSentRef = useRef<Mat4 | null>(null);       // camera pose of the last image sent to the tracker
   const capWorldRef = useRef(new Map<number, Mat4>());
   const worldObjRef = useRef<Mat4 | null>(null);         // part pose in the room
@@ -472,8 +476,27 @@ export const SessionScreen: React.FC<SessionScreenProps> = ({ sessionUid, onHome
     setRegState('NOT_TRACKED');
     setXrOn(true);
     let lastK: XrIntrinsics | null = null;
+    let lastW: Mat4 | null = null, lastWt = 0;
     xr.onPose = (W, Kc) => {
+      const tW = performance.now();
+      if (lastW && vioJump(lastW, W, tW - lastWt)) {
+        // ARCore jumped (relocalised on a featureless surface): keep the part where the camera last saw it
+        const wo0 = worldObjRef.current;
+        if (wo0) worldObjRef.current = poseMul(W, poseMul(rigidInverse(lastW), wo0));
+        fuserRef.current.reset(); capWorldRef.current.clear(); xrLastSentRef.current = null;
+        vioBadUntilRef.current = tW + 5000;   // ARCore position untrusted for a while: image tracking + ARCore rotation only
+        worldObjRef.current = null;
+        const wj = window as unknown as { __vioJumps?: number; __vioLog?: number[][] }; wj.__vioJumps = (wj.__vioJumps ?? 0) + 1;
+        (wj.__vioLog = wj.__vioLog ?? []).push([Math.round(tW - lastWt), +(W[0][3] - lastW[0][3]).toFixed(1), +(W[1][3] - lastW[1][3]).toFixed(1), +(W[2][3] - lastW[2][3]).toFixed(1), +W[0][0].toFixed(3), +lastW[0][0].toFixed(3), +W[1][1].toFixed(3), +lastW[1][1].toFixed(3)]); if (wj.__vioLog.length > 40) wj.__vioLog.shift();
+        console.warn('[VisionInspectAR] ARCore pose jump: anchor rebased');
+      }
+      lastW = W; lastWt = tW;
       xrWorldNowRef.current = W;
+      {
+        // anchor behind / far from the camera: an ARCore drift left it in the wrong place, re-acquire from the image
+        const wo1 = worldObjRef.current;
+        if (wo1) { const z = poseMul(rigidInverse(W), wo1)[2][3]; if (!(z > 40 && z < 3000)) { worldObjRef.current = null; fuserRef.current.reset(); } }
+      }
       if (!lastK || lastK.width !== Kc.width || Math.abs(lastK.fx - Kc.fx) > 0.005 * Kc.fx || Math.abs(lastK.cx - Kc.cx) > 2) {
         lastK = Kc;
         const k: CalibratedIntrinsics = { ...Kc, metrologyGrade: 'SCREENING', source: 'AUTO_REFINED' };
@@ -482,7 +505,9 @@ export const SessionScreen: React.FC<SessionScreenProps> = ({ sessionUid, onHome
         setCalSource('AUTO_REFINED');
       }
       const wo = worldObjRef.current;
-      livePoseRef.current = wo ? poseMul(rigidInverse(W), wo) : null;
+      // ARCore position untrusted: keep the last image-tracked pose (set on each result) instead of the anchor
+      if (wo) livePoseRef.current = poseMul(rigidInverse(W), wo);
+      else if (tW >= vioBadUntilRef.current) livePoseRef.current = null;
       if (livePoseRef.current) shownPoseRef.current = livePoseRef.current;
       // Android: the AR view draws the twin itself at the anchored world pose, frame-locked to the camera image
       if (nativeTwinRef.current && xr instanceof NativeArSession) {
@@ -500,10 +525,25 @@ export const SessionScreen: React.FC<SessionScreenProps> = ({ sessionUid, onHome
       }
     };
     xr.wantTrack = () => {
-      if (busyRef.current || !xrSubmitRef.current) return 0;
+      // AR mode asks for frames here, not through submit(): the lost-reply watchdog must run here too, otherwise one
+      // lost tracker reply stopped AR tracking for good (phone: 0 frames tracked after a reload)
+      if (busyRef.current) {
+        const bt = window as unknown as { __busySince?: number; __stallCount?: number };
+        if (!bt.__busySince) bt.__busySince = performance.now();
+        else if (performance.now() - bt.__busySince > 2500) { busyRef.current = false; bt.__busySince = 0; bt.__stallCount = (bt.__stallCount || 0) + 1; console.warn('[VisionInspectAR] tracker reply lost (AR), loop restarted'); }
+      }
+      // no tracking loop yet (it starts once the camera intrinsics are known, normally from the first ARCore pose):
+      // ask for one small frame anyway, its intrinsics start the loop when ARCore cannot track (dark / plain view)
+      if (!xrSubmitRef.current) { if (KRef.current || performance.now() - kProbeRef.current < 1500) return 0; kProbeRef.current = performance.now(); return 320; }
+      if (busyRef.current) return 0;
       // In NativeArSession, avoid 2x upsized JPEG/base64 transfers that spike mobile latency to 4+ s.
       zoomForFrameRef.current = xr instanceof NativeArSession ? 1 : nextZoom();
       return trackW() * zoomForFrameRef.current;
+    };
+    if (xr instanceof NativeArSession) xr.onIntrinsics = (Kc) => {
+      if (KRef.current) return;
+      const k: CalibratedIntrinsics = { ...Kc, metrologyGrade: 'SCREENING', source: 'AUTO_REFINED' };
+      KRef.current = k; setK(k); setCalSource('AUTO_REFINED');
     };
     xr.onTrackFrame = (g) => {
       const c = xrCanvasRef.current;
@@ -557,6 +597,10 @@ export const SessionScreen: React.FC<SessionScreenProps> = ({ sessionUid, onHome
     let id = 0;
     const onResult = (ev: MessageEvent) => {
       if (ev.data.type !== 'result') return;
+      // guide v4 ch.15: only the newest job may publish; a reply that arrives after the watchdog restarted the loop
+      // (or after a newer job was sent) is stale and ignored, so an old pose never overwrites a newer frame's result
+      if (typeof ev.data.id === 'number' && ev.data.id !== jobIdRef.current) { const ws = window as unknown as { __staleReplies?: number }; ws.__staleReplies = (ws.__staleReplies ?? 0) + 1; return; }
+      if (ev.data.error) { const we = window as unknown as { __workerErr?: string[] }; (we.__workerErr = we.__workerErr ?? []).push(ev.data.error); if (we.__workerErr.length > 10) we.__workerErr.shift(); console.warn('[VisionInspectAR] tracker error:', ev.data.error); }
       busyRef.current = false;
       if (typeof ev.data.ms === 'number' && !slowRef.current) {
         const h = msHistRef.current; h.push(ev.data.ms); if (h.length > 12) h.shift();
@@ -632,7 +676,7 @@ export const SessionScreen: React.FC<SessionScreenProps> = ({ sessionUid, onHome
       if (xrOnRef.current) {
         // AR mode: the part's pose in the room = camera pose at capture x tracked pose; filtered in the room, so phone
         // motion never shows up as twin motion; drawn every display frame from the live camera pose
-        const Wc = capWorldRef.current.get(ev.data.id);
+        const Wc = performance.now() < vioBadUntilRef.current ? undefined : capWorldRef.current.get(ev.data.id);
         capWorldRef.current.delete(ev.data.id);
         if (!tracked) {
           worldObjRef.current = null;
@@ -807,8 +851,14 @@ export const SessionScreen: React.FC<SessionScreenProps> = ({ sessionUid, onHome
           if (Wc) {
             capWorldRef.current.set(id + 1, Wc);
             if (capWorldRef.current.size > 20) capWorldRef.current.delete(capWorldRef.current.keys().next().value as number);
-            if (xrLastSentRef.current) ctrl.applyCameraMotion(poseMul(rigidInverse(Wc), xrLastSentRef.current));
-            xrLastSentRef.current = Wc;
+            const tS = performance.now();
+            // an ARCore jump is no camera motion: do not move the stored poses with it
+            if (xrLastSentRef.current && !vioJump(xrLastSentRef.current, Wc, tS - xrLastSentTRef.current)) {
+              const M = poseMul(rigidInverse(Wc), xrLastSentRef.current);
+              if (tS < vioBadUntilRef.current) { M[0][3] = 0; M[1][3] = 0; M[2][3] = 0; }   // translation untrusted
+              ctrl.applyCameraMotion(M);
+            }
+            xrLastSentRef.current = Wc; xrLastSentTRef.current = tS;
           }
           ctrl.anchored = true;
         } else {
@@ -831,6 +881,7 @@ export const SessionScreen: React.FC<SessionScreenProps> = ({ sessionUid, onHome
         zoomByIdRef.current.set(id + 1, zoom);
         if (zoomByIdRef.current.size > 30) zoomByIdRef.current.delete(zoomByIdRef.current.keys().next().value as number);
         if (sentAtRef.current.size > 30) sentAtRef.current.delete(sentAtRef.current.keys().next().value as number);
+        jobIdRef.current = id + 1;
         w.postMessage({ type: 'track', id: ++id, gray: gray.buffer, width: tw, height: th,
                         focalScales: probe ? refinerRef.current.scales : undefined,
                         K: { fx: Kt.fx, fy: Kt.fy, cx: Kt.cx, cy: Kt.cy, width: tw, height: th }, pose: next.pose,
@@ -1390,7 +1441,9 @@ export const SessionScreen: React.FC<SessionScreenProps> = ({ sessionUid, onHome
         if (lastW) {
           const dt = Math.hypot(W[0][3] - lastW[0][3], W[1][3] - lastW[1][3], W[2][3] - lastW[2][3]);
           const dot = W[0][2] * lastW[0][2] + W[1][2] * lastW[1][2] + W[2][2] * lastW[2][2];
-          moving = dt > 40 || dot < Math.cos((8 * Math.PI) / 180);       // > 8 cm/s or > 16 deg/s
+          // only really fast motion is worth a hint (any normal hand movement is tracked); ARCore position jumps
+          // (> 0.25 m in 0.5 s on plain desks) are not phone motion
+          moving = (dt > 150 && dt < 250) || dot < Math.cos((30 * Math.PI) / 180);   // > 30 cm/s or > 60 deg/s
         }
         lastW = W.map((r) => r.slice()) as Mat4;
       }
@@ -1406,8 +1459,8 @@ export const SessionScreen: React.FC<SessionScreenProps> = ({ sessionUid, onHome
       const secs = (performance.now() - since) / 1000;
       const ex = lastExtRef.current;
       const tooClose = !!ex && performance.now() - ex.t < 1500 && ex.v > 1.25;
-      const msg = moving ? 'Hold the phone still for a moment'
-        : tilt !== null && tilt < 20 ? 'Hold the phone higher and look DOWN at the part (about 45°)'
+      void tilt;   // any viewing angle is supported (the search covers the whole view sphere): no tilt instruction
+      const msg = moving ? 'Moving fast: slow down a little'
         : (near !== null && near < 150) || tooClose ? 'Move back (30-50 cm): the WHOLE part must be on the screen'
         : lowLightRef.current ? 'Too dark: turn on more light or the flashlight'
         : secs > 5 ? 'Still searching? TAP the part on the screen'

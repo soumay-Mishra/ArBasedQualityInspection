@@ -77,6 +77,7 @@ export class NativeArSession {
   depthAvailable = false;
   session: object | null = null;
   onPose: ((worldFromCam: Mat4, K: XrIntrinsics) => void) | null = null;
+  onIntrinsics?: (K: XrIntrinsics) => void;
   wantTrack: (() => number) | null = null;
   onTrackFrame: ((g: XrGrab) => void) | null = null;
   onEnd: (() => void) | null = null;
@@ -126,7 +127,7 @@ export class NativeArSession {
     this.post({ cmd: 'start' });
     let timer = 0;
     try {
-      await Promise.race([ready, new Promise<void>((_, rej) => { timer = window.setTimeout(() => rej(new Error('no camera frame from AR within 6 s')), 6000); })]);
+      await Promise.race([ready, new Promise<void>((_, rej) => { timer = window.setTimeout(() => rej(new Error('no camera frame from AR within 10 s')), 10000); })]);
     } catch (e) {
       this.post({ cmd: 'stop' });
       this.finish();
@@ -240,6 +241,7 @@ export class NativeArSession {
       }
       const rgba = ctx.getImageData(0, 0, c.width, c.height).data as Uint8ClampedArray<ArrayBuffer>;
       const { worldFromCam, K } = portraitFromSensor(m);
+      this.onIntrinsics?.(K);   // full-res camera intrinsics, also before ARCore tracks (no pose callbacks yet)
       const s = c.width / K.width;
       const depth = undefined;   // RGB-only: depth / ToF not used
       this.depthAvailable = !!depth;

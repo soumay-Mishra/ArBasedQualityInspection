@@ -28,3 +28,12 @@ describe('world fusion follows a moved part', () => {
     expect(Math.abs(out[0][3])).toBeLessThan(0.5);
   });
 });
+
+import { vioJump } from './worldFusion';
+describe('vioJump', () => {
+  const I = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] as Mat4;
+  const at = (x: number, deg: number) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return [[c, -s, 0, x], [s, c, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] as Mat4; };
+  it('normal hand motion between display frames is not a jump', () => { expect(vioJump(I, at(15, 3), 33)).toBe(false); });
+  it('field relocalisation jump (303 mm, 49 deg in 0.3 s) is a jump', () => { expect(vioJump(I, at(303, 49), 300)).toBe(true); });
+  it('a 120 mm snap within one display frame is a jump', () => { expect(vioJump(I, at(120, 0), 33)).toBe(true); });
+});

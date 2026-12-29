@@ -13,7 +13,7 @@ const D = process.env.DIAG_DIR || '';
 
 it.skipIf(!D || !existsSync(`${D}/meta.json`))('phone replay', () => {
   const twin = JSON.parse(readFileSync(resolve(__dirname, '../../../backend/storage/twins/ERC-SOLIDWORKS-ECLIP/tracking_model.json'), 'utf-8'));
-  const model = new TrackingModel(twin.vertices, twin.faces);
+  const model = process.env.LIGHT && twin.silhouette ? new TrackingModel(twin.silhouette.vertices, twin.silhouette.faces) : new TrackingModel(twin.vertices, twin.faces);
   const sil = twin.silhouette ? new TrackingModel(twin.silhouette.vertices, twin.silhouette.faces) : model;
   const T: [number, number, number] = [54.6, 34, -7];
   const proc = new FrameProcessor(model, sil);

@@ -158,3 +158,18 @@ export class WorldPoseFuser {
     return [[...R[0], s.t[0]], [...R[1], s.t[1]], [...R[2], s.t[2]], [0, 0, 0, 1]];
   }
 }
+
+/**
+ * ARCore relocalisation jump between two consecutive camera poses (world_from_camera, mm): a motion no hand can make
+ * in `dtMs` (field log, white desk: 303 mm + 49 deg, then 483 mm, between frames 0.3 s apart). The phone really
+ * moved little, so the part's pose relative to the camera is kept and the world anchor rebased on the new pose.
+ */
+export function vioJump(a: Mat4, b: Mat4, dtMs: number): boolean {
+  const dt = Math.max(0, Math.min(dtMs, 1000));
+  const dx = b[0][3] - a[0][3], dy = b[1][3] - a[1][3], dz = b[2][3] - a[2][3];
+  const dist = Math.hypot(dx, dy, dz);
+  let tr = 0;
+  for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) tr += a[k][i] * b[k][i];   // trace(A^T B)
+  const deg = (Math.acos(Math.max(-1, Math.min(1, (tr - 1) / 2))) * 180) / Math.PI;
+  return dist > 40 + 0.6 * dt || deg > 10 + 0.1 * dt;          // hand: < 0.6 m/s, < 100 deg/s
+}

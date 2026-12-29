@@ -78,3 +78,55 @@ Open: phone not connected (adb: no devices) -> watchdog not yet verified on devi
 - Runaway-pose guard relaxed to on-screen size only (extent < 0.06 or z < 30 mm): the 1.5 m cap broke the large twins (bogie, sleeper).
 - CONFLICT: the other agent's frameProcessor edits — top-2 candidate cut + skip fallback search when over budget — cost locks (video 220 -> 215, railpad all-angle test failed). Reverted those two; kept its 180 ms search budget and offCentre 0.45. Result: video 220/224 tracked, railpad passes.
 - Checks: tsc OK; vitest 86 passed / 4 skipped (22 files); e2e lock 7.8 s warm, no page errors; ToF/depth fully off (DepthMode.DISABLED).
+
+## 2026-12-28 / 29 — live phone test (OnePlus CPH2487, Wi-Fi adb) + Engineering Guide v4 pass
+
+Measured on the phone (180-snapshot run, diag uploads, live tracker log):
+- AR mode tracked at ~0.55 frames/s vs ~2.3 frames/s image-only; search frames ~0.65 s worker time on the phone.
+- Locks occurred but dropped to DEGRADED within 5-10 s.
+- ARCore world pose jumped 0.25-4 m between consecutive poses (white desk, few features): the world-anchored twin
+  flew off the clip / behind the camera. Root cause of "twin not attached after lock".
+- Segmentation picked the cable coil at the frame edge, a laptop screen, or nothing when the clip touched the black
+  bag (merged blob reaching the top border was discarded as background).
+- After a lost worker reply AR tracking stopped for good (the busy watchdog lived only in the camera-mode path);
+  with ARCore not tracking (dark/plain view) the image tracker never started (it waited for ARCore intrinsics).
+- Rotation does NOT end AR (reproduced with adb rotation). AR restart after the drop failed with "no camera frame
+  within 6 s" (native camera retry loop outlasts the 6 s web timeout) - open.
+
+Fixed:
+- worldFusion.vioJump + SessionScreen: impossible ARCore motion (> 40 mm + 0.6 mm/ms, > 10 deg + 0.1 deg/ms) is not
+  applied: anchor rebased on the camera-relative pose, fusion reset, 5 s of image tracking with ARCore rotation only;
+  anchor dropped when it ends up behind / > 3 m from the camera. Tests: worldFusionMotion.test.ts (6).
+- silhouetteInit: blob choice prefers the centre of the view, down-weights blobs entering from the side border and
+  solid rectangles (fill > 80 % of the bbox: screens, monitors, boxes); new splitThick removes the thick mass of a
+  dark bag (< 40 % of the frame) the clip leans on. Field frames: clip found in 13 more frames of 20 (fit 0.69 -> 0.78).
+  A strand-trim step was tried and removed (video replay 220 -> 211).
+- tracker.worker: every job is answered (exception -> "nothing found" reply with the error); SessionScreen: busy
+  watchdog also in the AR frame request path; intrinsics taken from the first native frame when ARCore has no pose.
+- Guide v4 ch.15: stale tracker replies (id != newest job) are dropped (window.__staleReplies counts them).
+- Guide v4 ch.21: precise fitting of lower-ranked candidates stops once a lockable fit with outline overlap >= 0.8
+  exists. Phone frames replay: locked 98 -> 101 of 120, search frame time ~1.7 s -> ~1.1 s (loaded PC);
+  kit video 221/2/1 (was 220/3/1).
+- Guide v4 ch.25: rule.decide returns HOLD for non-finite / U <= 0 / inverted limits, feature() returns UNMEASURED
+  for no observation (test_guide_v2_logic.py +1 test, 7 pass).
+- Diag: locked frames are uploaded every 3 s with the world anchor (overlay-vs-image alignment check).
+
+Not done / why:
+- Blur gate (guide ch.17 step 1): p98-gradient/std score does not separate blurred (0.27) from sharp (0.22-0.95)
+  phone frames: no validated threshold, not shipped.
+- Timing on the PC is unreliable: CPU 100 %, ~650 MB free (CrossDeviceService, Brave, VS Code).
+
+## 2026-12-29 — lag, shape, any-angle
+- AR lag root cause: native sent the FULL 1280x720 frame as JPEG+Base64 through evaluateJavascript, the page then
+  shrank it to 320-560 px (0.55 tracked frames/s in AR vs 2.3/s with the page camera). MainActivity.toNv21Scaled now
+  scales to the requested short side (2x2 luma average) before JPEG; FRAME log line every 20 frames (size, copy ms,
+  jpeg+b64 ms, kB). APK rebuilt and installed; phone USB dropped ~1 min after start: not yet measured on the phone.
+- AR start wait 6 s -> 10 s (native busy-camera retries take up to ~6.3 s).
+- Shape: on locked phone frames the arch / front leg fit, the toe end sat turned about the centre leg (edge fit
+  dominated by the arch). Tried region-balanced IRLS weights: no gain (overlap 0.582 -> 0.564), reverted. Added
+  refineByOverlap (silhouette overlap coordinate search, 48 evals) every 4th locked frame, kept only when overlap and
+  edges agree: worst-decile overlap 0.38 -> 0.55, mean 0.58 -> 0.60, locked frames 101 -> 98 of 120, +5 % time;
+  kit video unchanged 221/2/1.
+- Lighter tracking mesh (4k faces) for the fine fit: not faster on replay -> not used (mesh size is not the cost).
+- Any angle: the 45-degree "look down" hint removed; "hold still" now only above 30 cm/s or 60 deg/s (was 8 cm/s,
+  16 deg/s, and fired on ARCore jumps). Tracking never required either; the bank covers the whole view sphere.

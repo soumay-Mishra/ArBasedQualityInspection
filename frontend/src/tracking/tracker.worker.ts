@@ -51,7 +51,9 @@ self.onmessage = (ev: MessageEvent) => {
   if (msg.type === 'track' && proc) {
     framesSeen++;
     const t0 = performance.now();
-    const out = proc.process({
+    let out: ReturnType<FrameProcessor['process']>;
+    try {
+    out = proc.process({
       image: { data: new Float32Array(msg.gray), width: msg.width, height: msg.height },
       chroma: msg.chroma ? new Uint8Array(msg.chroma) : null,
       K: msg.K, pose: msg.pose, global: !!msg.global, region: !!msg.region,
@@ -59,6 +61,12 @@ self.onmessage = (ev: MessageEvent) => {
       focalScales: msg.focalScales, focus: msg.focus,
       depth: msg.depth ? { data: new Float32Array(msg.depth.data), width: msg.depth.width, height: msg.depth.height } : null
     });
+    } catch (e) {
+      // never leave the page waiting for a reply (it would stop requesting frames): answer "nothing found"
+      (self as unknown as Worker).postMessage({ type: 'result', id: msg.id, pose: msg.pose, inlierRatio: 0, rmsPx: 99, coverage: 0, ms: performance.now() - t0,
+        global: !!msg.global, init: null, error: e instanceof Error ? `${e.message} ${e.stack?.split('\n')[1] ?? ''}` : String(e), samples: new Float32Array(0).buffer });
+      return;
+    }
     const r = out.result;
     // per sample: image u, v, found, kind, edgeId and the twin point (mm, twin frame) it belongs to
     const s = new Float32Array(r.samples.length * 8);

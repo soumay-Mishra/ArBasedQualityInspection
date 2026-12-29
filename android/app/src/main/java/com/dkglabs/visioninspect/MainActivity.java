@@ -512,14 +512,24 @@ public class MainActivity extends Activity implements GLSurfaceView.Renderer {
         }
         final String depthJs = "";                      // RGB-only tracking: depth never sent
         try (Image img = frame.acquireCameraImage()) {
-            final int w = img.getWidth(), h = img.getHeight();
-            final byte[] nv21 = toNv21(img);
+            // the tracker asks for a small image (short side = requested width, 320-560 px): scale down here, on the
+            // copy out of the camera image, instead of JPEG + Base64 + bridge-transferring the full 1280x720 frame
+            // and shrinking it in the page (field: 0.55 tracked frames/s in AR vs 2.3/s with the page camera)
+            int want = 0;
+            for (int[] r : reqs) want = Math.max(want, r[1]);
+            final long t0 = System.nanoTime();
+            final int[] dim = new int[2];
+            final byte[] nv21 = toNv21Scaled(img, want, dim);
+            final int w = dim[0], h = dim[1];
+            final long tCopy = System.nanoTime() - t0;
             encoding = true;
             encoder.execute(() -> {
                 try {
                     ByteArrayOutputStream bos = new ByteArrayOutputStream();
                     new YuvImage(nv21, ImageFormat.NV21, w, h, null).compressToJpeg(new Rect(0, 0, w, h), 80, bos);
                     String b64 = Base64.encodeToString(bos.toByteArray(), Base64.NO_WRAP);
+                    if (++frameLogN % 20 == 1) Log.i(TAG, String.format(Locale.US, "FRAME %dx%d copy %.1f ms, jpeg+b64 %.1f ms, %d kB",
+                        w, h, tCopy / 1e6, (System.nanoTime() - t0 - tCopy) / 1e6, b64.length() / 1024));
                     for (int[] r : reqs) {
                         String js = "window.__visionAR && window.__visionAR.frame({" + base + ",\"id\":" + r[0] + ",\"width\":" + r[1] +
                             ",\"sensorOriented\":true" + depthJs + ",\"jpeg\":\"" + b64 + "\"})";
@@ -754,6 +764,48 @@ public class MainActivity extends Activity implements GLSurfaceView.Renderer {
         GLES20.glShaderSource(s, src);
         GLES20.glCompileShader(s);
         return s;
+    }
+
+    private int frameLogN = 0;
+
+    /**
+     * YUV_420_888 camera image -> NV21 scaled so its short side is about `shortSide` px (aspect kept, even sizes).
+     * Luma: 2x2 average around the source sample (anti-aliased edges for the tracker); chroma: nearest sample.
+     * shortSide <= 0 or no reduction needed: full resolution.
+     */
+    private static byte[] toNv21Scaled(Image img, int shortSide, int[] dim) {
+        int w = img.getWidth(), h = img.getHeight();
+        float k = shortSide > 0 ? (float) shortSide / Math.min(w, h) : 1f;
+        if (k > 0.9f) { dim[0] = w; dim[1] = h; return toNv21(img); }
+        int tw = Math.max(2, Math.round(w * k) & ~1), th = Math.max(2, Math.round(h * k) & ~1);
+        float sx = (float) w / tw, sy = (float) h / th;
+        byte[] out = new byte[tw * th * 3 / 2];
+        Image.Plane[] p = img.getPlanes();
+        ByteBuffer y = p[0].getBuffer();
+        int ys = p[0].getRowStride(), yps = p[0].getPixelStride();
+        int pos = 0;
+        for (int r = 0; r < th; r++) {
+            int y0 = Math.min(h - 2, (int) (r * sy + 0.5f * (sy - 1)));
+            int row0 = y0 * ys, row1 = (y0 + 1) * ys;
+            for (int c = 0; c < tw; c++) {
+                int x0 = Math.min(w - 2, (int) (c * sx + 0.5f * (sx - 1))) * yps;
+                int s4 = (y.get(row0 + x0) & 0xff) + (y.get(row0 + x0 + yps) & 0xff) + (y.get(row1 + x0) & 0xff) + (y.get(row1 + x0 + yps) & 0xff);
+                out[pos++] = (byte) (s4 >> 2);
+            }
+        }
+        ByteBuffer u = p[1].getBuffer(), v = p[2].getBuffer();
+        int us = p[1].getRowStride(), ups = p[1].getPixelStride(), vs = p[2].getRowStride(), vps = p[2].getPixelStride();
+        int cw = w / 2, ch = h / 2;
+        for (int r = 0; r < th / 2; r++) {
+            int sr = Math.min(ch - 1, (int) ((r + 0.5f) * sy));
+            for (int c = 0; c < tw / 2; c++) {
+                int sc = Math.min(cw - 1, (int) ((c + 0.5f) * sx));
+                out[pos++] = v.get(sr * vs + sc * vps);
+                out[pos++] = u.get(sr * us + sc * ups);
+            }
+        }
+        dim[0] = tw; dim[1] = th;
+        return out;
     }
 
     /** YUV_420_888 camera image -> NV21 (Y plane, then interleaved V/U). */

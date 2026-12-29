@@ -32,9 +32,9 @@ def test_required_method_disposition():
 
 def test_q04_zero_and_nan_uncertainty_refused():
     limits = (D("20.49"), D("20.84"))
-    assert decide(D("20.64"), D("0"), limits) == "REVIEW"
-    assert decide(D("20.64"), D("NaN"), limits) == "REVIEW"
-    assert decide(D("20.64"), D("0.05"), (D("20.84"), D("20.49"))) == "REVIEW"
+    assert decide(D("20.64"), D("0"), limits) == "HOLD"
+    assert decide(D("20.64"), D("NaN"), limits) == "HOLD"
+    assert decide(D("20.64"), D("0.05"), (D("20.84"), D("20.49"))) == "HOLD"
 
 
 def test_q01_q02_aggregate_keyframes_no_sqrt_n_shrink_and_screening_gate():
@@ -54,3 +54,11 @@ def test_known_point_projection_reference():
     T[2, 3] = 500.0
     uv = project(K, T, np.array([[10.0, 5.0, 0.0]]))
     assert np.allclose(uv[0], [340.0, 250.0], atol=1e-6)
+
+
+def test_guide_v4_table():
+    limits = (D("20.49"), D("20.84"))
+    assert decide(D("20.64"), D("0.06"), limits) == "PASS"
+    assert decide(D("20.80"), D("0.08"), limits) == "REVIEW"
+    assert decide(D("20.95"), D("0.06"), limits) == "FAIL"
+    assert feature([], limits, True, True)["decision"] == "UNMEASURED"

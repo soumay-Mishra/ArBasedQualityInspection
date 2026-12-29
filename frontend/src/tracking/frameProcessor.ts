@@ -10,7 +10,7 @@
 import { GrayImage, Intrinsics, Mat4, TrackResult, TrackerOptions, TrackingModel, poseMul, regionScore, se3Exp, trackFrame } from './modelTracker';
 import { GlobalSearcher, GlobalSearchOptions } from './globalSearch';
 import { blobFarMm, blurBehind, depthSegmentAt, depthSegments } from './depthSegment';
-import { SilhouetteBank, buildSilhouetteBankSteps, segmentClip, segmentAtTap, silhouetteCandidates, silhouetteIoU, silhouettePrior, centroidSnap } from './silhouetteInit';
+import { SilhouetteBank, buildSilhouetteBankSteps, segmentClip, segmentAtTap, silhouetteCandidates, silhouetteIoU, silhouettePrior, centroidSnap, refineByOverlap } from './silhouetteInit';
 
 /** A refined initialisation must still cover the segmented clip: rejects e.g. a too-small twin whose edges happen to
  *  line up with contours inside the real clip (seen on real footage). */
@@ -307,6 +307,8 @@ export class FrameProcessor {
     }
   }
 
+  private lockedN = 0;
+
   process(req: FrameRequest): FrameOutput {
     const { model } = this;
     const { K } = req;
@@ -349,10 +351,23 @@ export class FrameProcessor {
       // every candidate that passed the coarse check gets the precise fit, best first (keeping only the best 2, or
       // cutting them by time, lost real-video frames: the budget only limits the search over further blobs)
       for (const { t: c0 } of coarse) {
+        // a clearly good fit already found (lockable, outline overlap >= 0.8): the remaining, lower-ranked candidates
+        // cannot win and each precise fit costs ~100 ms on a phone (guide v4 ch.21: bounded search)
+        { const q = r as TrackResult | null; if (q && lockable(q) && (q.silIoU ?? 0) >= 0.8) break; }
         const t = trackFrame(model, img, K, c0.pose);
         if (!depthFits(t.pose)) continue;
-        const iou = silhouetteIoU(this.silModel, t.pose, sg, K);
+        let iou = silhouetteIoU(this.silModel, t.pose, sg, K);
         if (iou < MIN_INIT_IOU) continue;
+        if (!(globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.NOIOUREF) {
+          // ends of the clip (toe / heel) turned about the centre leg: re-seat the pose on the whole outline, then
+          // let the edges refine it again; kept only when the outline overlap really improves
+          const o = refineByOverlap(this.silModel, t.pose, sg, K, (req.globalOptions?.target || model.centre) as [number, number, number]);
+          if (o.iou > iou + 0.02) {
+            const t2 = trackFrame(model, img, K, o.pose);
+            const iou2 = silhouetteIoU(this.silModel, t2.pose, sg, K);
+            if (iou2 > iou + 0.01 && t2.inlierRatio >= 0.9 * t.inlierRatio) { Object.assign(t, t2); iou = iou2; }
+          }
+        }
         t.region = regionScore(model, img, K, t.pose);
         t.silIoU = iou;
         t.offCentre = offCentre(model, t.pose, K, req.focus);
@@ -421,6 +436,21 @@ export class FrameProcessor {
         const w = trackFrame(this.silModel, img, K, req.pose, { ...(req.options || {}), levels: 3, searchPx: 28, iterations: 8 });
         const fine = trackFrame(model, img, K, w.pose, req.options || {});
         if (key(fine) > key(r)) r = fine;
+      }
+      // locked: every 4th frame re-seat the pose on the clip's whole outline (the edge fit alone leaves the toe / heel
+      // ends turned about the centre leg on field frames); kept only when the overlap and the edges both agree
+      if (!req.region && !req.global && this.bank && lockable(r) && this.lockedN++ % 4 === 0
+          && !(globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.NOIOUREF) {
+        const pseg = this.verifySeg(img, K, req, r.pose, dsegs);
+        if (pseg) {
+          const iou0 = silhouetteIoU(this.silModel, r.pose, pseg, K);
+          const o = refineByOverlap(this.silModel, r.pose, pseg, K, model.centre as [number, number, number], 48);
+          if (o.iou > iou0 + 0.02) {
+            const t2 = trackFrame(model, img, K, o.pose, req.options || {});
+            const iou2 = silhouetteIoU(this.silModel, t2.pose, pseg, K);
+            if (iou2 > iou0 + 0.01 && t2.inlierRatio >= 0.9 * r.inlierRatio) r = t2;
+          }
+        }
       }
     }
     if (clutter) {

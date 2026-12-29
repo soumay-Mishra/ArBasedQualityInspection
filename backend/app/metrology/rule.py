@@ -15,10 +15,11 @@ def decide(value: Decimal, u_expanded: Decimal, limits: Tuple[Decimal, Decimal])
     """
     lo, hi = limits
     vals = (value, u_expanded, lo, hi)
+    # guide v4 ch.25: invalid numbers, unsupported U or inverted limits HOLD the feature (data problem, not a verdict)
     if not all(isinstance(v, Decimal) and v.is_finite() for v in vals):
-        return "REVIEW"
-    if u_expanded <= Decimal("0") or lo >= hi:
-        return "REVIEW"
+        return "HOLD"
+    if u_expanded <= Decimal("0") or lo > hi:
+        return "HOLD"
     low_end = value - u_expanded
     high_end = value + u_expanded
     if low_end >= lo and high_end <= hi:
@@ -39,15 +40,20 @@ def feature(
     Conservatively classify observations from one physical station without averaging.
     Repeating a borderline reading (e.g. 16x) never shrinks uncertainty or flips REVIEW to PASS.
     """
-    if not rows or not calibrated or not approved_method:
-        return {"decision": "REVIEW", "reason": "uncalibrated_or_unapproved_or_empty"}
+    if not rows:
+        return {"decision": "UNMEASURED", "reason": "missing_observation"}   # guide v4 ch.25
+    if not calibrated or not approved_method:
+        return {"decision": "REVIEW", "reason": "uncalibrated_or_unapproved"}
 
     decisions = set()
     values: List[Decimal] = []
     for val, u_exp, valid in rows:
         if not valid:
             return {"decision": "REVIEW", "reason": "invalid_observation"}
-        decisions.add(decide(val, u_exp, limits))
+        d = decide(val, u_exp, limits)
+        if d == "HOLD":
+            return {"decision": "HOLD", "reason": "invalid_observation_values"}
+        decisions.add(d)
         values.append(val)
 
     if len(decisions) > 1:

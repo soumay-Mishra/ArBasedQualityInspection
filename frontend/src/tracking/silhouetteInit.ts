@@ -255,27 +255,37 @@ function segmentClass(gray: GrayImage, chroma: Uint8Array | null, scale: number,
   detachFromTop(op, w, h);
   // connected components (4-neighbour flood fill)
   const lab = new Int32Array(w * h);
-  let best2 = { id: 0, area: 0 }, next = 1;
+  let best2 = { id: 0, area: 0 }, next = 1, bestScore = 0;
   let bestPrior = { id: 0, overlap: 0, area: 0 };
   const ranked: { id: number; area: number }[] = [];
   const stack: number[] = [];
   for (let i0 = 0; i0 < op.length; i0++) {
     if (!op[i0] || lab[i0]) continue;
-    let area = 0, sy = 0, touchesTop = false, overlap = 0;
+    let area = 0, sy = 0, sx = 0, touchesTop = false, overlap = 0, side = 0, x0b = w, x1b = 0, y0b = h, y1b = 0;
     lab[i0] = next; stack.push(i0);
     while (stack.length) {
       const i = stack.pop()!;
       area++;
       if (prior && prior[i]) overlap++;
       const y = (i / w) | 0, x = i - y * w;
-      sy += y;
+      sy += y; sx += x;
       if (y <= 1) touchesTop = true;
+      if (x <= 1 || x >= w - 2) side++;
+      if (x < x0b) x0b = x; if (x > x1b) x1b = x; if (y < y0b) y0b = y; if (y > y1b) y1b = y;
       const nb = [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, y > 0 ? i - w : -1, y < h - 1 ? i + w : -1];
       for (const q of nb) if (q >= 0 && op[q] && !lab[q]) { lab[q] = next; stack.push(q); }
     }
     const cyFrac = sy / area / h;
-    if (!touchesTop && cyFrac > 0.2 && area >= 0.004 * w * h && area <= 0.45 * w * h) ranked.push({ id: next, area });
-    if (!touchesTop && cyFrac > 0.2 && area > best2.area) best2 = { id: next, area };
+    // the operator aims at the part: a blob near the centre of the view beats a larger one at the edge, and a blob
+    // running in from the side border (cables, a bag strap, the table edge) is down-weighted (field frames: the cable
+    // coil at the frame edge was chosen instead of the clip in the centre)
+    const dc = Math.hypot(sx / area / w - 0.5, (cyFrac - 0.55) * (h / w)) / 0.5;
+    // a laptop / phone screen, a monitor or a dark box is a SOLID rectangle; the clip is a bent bar with a bow and
+    // gaps (fills well under 80 % of its bounding box from every side): solid blobs are almost never the part
+    const fill = area / ((x1b - x0b + 1) * (y1b - y0b + 1));
+    const score = area * Math.exp(-dc * dc) * (side > 1 ? 0.35 : 1) * (fill > 0.8 ? 0.05 : fill > 0.7 ? 0.4 : 1);
+    if (!touchesTop && cyFrac > 0.2 && area >= 0.004 * w * h && area <= 0.45 * w * h) ranked.push({ id: next, area: score });
+    if (!touchesTop && cyFrac > 0.2 && area <= 0.45 * w * h && score > bestScore) { best2 = { id: next, area }; bestScore = score; }
     if (prior && overlap > bestPrior.overlap && area < 0.45 * w * h) bestPrior = { id: next, overlap, area };
     next++;
   }
@@ -294,7 +304,9 @@ function segmentClass(gray: GrayImage, chroma: Uint8Array | null, scale: number,
     ranked.sort((a, b) => b.area - a.area);
     const r = ranked[rank];
     if (!r) return null;
-    best2 = { id: r.id, area: r.area };
+    let a = 0;
+    for (let i = 0; i < lab.length; i++) if (lab[i] === r.id) a++;
+    best2 = { id: r.id, area: a };
   }
   // a plausible part: not tiny, not most of the frame (that is the table / background)
   // (0.15 % of the frame: a clip seen from 50-70 cm away is still segmented; tiny specks remain excluded)
@@ -458,11 +470,77 @@ export function detachFromTop(op: Uint8Array, w: number, h: number) {
       if (y < h - 1 && op[i + w] && !comp[i + w]) { comp[i + w] = next; st.push(i + w); }
     }
     const id = next++;
-    if (top && cells.length > 0.01 * w * h) splitRegion(op, comp, id, cells, w, h);
+    if (top && cells.length > 0.01 * w * h && !splitRegion(op, comp, id, cells, w, h) && cells.length < 0.4 * w * h) splitThick(op, cells, w, h);   // a bag, not the whole background
   }
 }
 
-function splitRegion(op: Uint8Array, comp: Int32Array, id: number, cells: number[], w: number, h: number) {
+/**
+ * Second split for a dark region reaching the top border when it has no narrow join: a dark bag / chair the clip
+ * leans against along a wide stretch (field frames). The background mass is THICK, the clip is a tube: remove every
+ * pixel covered by a disk of radius T that fits inside the region (morphological opening), plus a 1-cell margin. What
+ * remains of the clip is a separate piece not reaching the top. T scales with the image (12 cells at 448 px).
+ */
+function splitThick(op: Uint8Array, cells: number[], w: number, h: number) {
+  const INF = 1e9;
+  const dt = new Float32Array(w * h);
+  for (const i of cells) dt[i] = INF;
+  // chamfer distance to the region border (3-4 weights / 3)
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x; if (!dt[i]) continue;
+    let v = dt[i];
+    if (x > 0) v = Math.min(v, dt[i - 1] + 1); else v = Math.min(v, 1);
+    if (y > 0) v = Math.min(v, dt[i - w] + 1); else v = Math.min(v, 1);
+    if (x > 0 && y > 0) v = Math.min(v, dt[i - w - 1] + 1.34);
+    if (x < w - 1 && y > 0) v = Math.min(v, dt[i - w + 1] + 1.34);
+    dt[i] = v;
+  }
+  for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) {
+    const i = y * w + x; if (!dt[i]) continue;
+    let v = dt[i];
+    if (x < w - 1) v = Math.min(v, dt[i + 1] + 1); else v = Math.min(v, 1);
+    if (y < h - 1) v = Math.min(v, dt[i + w] + 1); else v = Math.min(v, 1);
+    if (x < w - 1 && y < h - 1) v = Math.min(v, dt[i + w + 1] + 1.34);
+    if (x > 0 && y < h - 1) v = Math.min(v, dt[i + w - 1] + 1.34);
+    dt[i] = v;
+  }
+  const T = Math.max(5, Math.round((12 * w) / 112));
+  const minArea = 0.004 * w * h;
+  for (const t of [T, Math.round(T * 0.75)]) {
+    // thick = union of disks of radius t centred on cells with dt >= t (+1 margin)
+    const thick = new Uint8Array(w * h);
+    const r = t + 1, r2 = r * r;
+    for (const i of cells) {
+      if (dt[i] < t) continue;
+      const y0 = (i / w) | 0, x0 = i - y0 * w;
+      for (let y = Math.max(0, y0 - r); y <= Math.min(h - 1, y0 + r); y++) for (let x = Math.max(0, x0 - r); x <= Math.min(w - 1, x0 + r); x++) {
+        if ((x - x0) ** 2 + (y - y0) ** 2 <= r2) thick[y * w + x] = 1;
+      }
+    }
+    // pieces left after removing the thick mass: any that does not reach the top and is not tiny?
+    const lab = new Int32Array(w * h);
+    let ok = false, pid = 0;
+    const st: number[] = [];
+    for (const i0 of cells) {
+      if (thick[i0] || lab[i0]) continue;
+      let area = 0, top = false;
+      lab[i0] = ++pid; st.push(i0);
+      while (st.length) {
+        const i = st.pop()!; area++;
+        const y = (i / w) | 0, x = i - y * w;
+        if (y <= 1) top = true;
+        for (const q of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, y > 0 ? i - w : -1, y < h - 1 ? i + w : -1]) {
+          if (q >= 0 && op[q] && !thick[q] && !lab[q] && dt[q]) { lab[q] = pid; st.push(q); }
+        }
+      }
+      if (!top && area >= minArea) ok = true;
+    }
+    if (!ok) continue;
+    for (const i of cells) if (thick[i]) op[i] = 0;
+    return;
+  }
+}
+
+function splitRegion(op: Uint8Array, comp: Int32Array, id: number, cells: number[], w: number, h: number): boolean {
   const minArea = 0.003 * w * h;
   let cur = new Uint8Array(w * h);
   for (const i of cells) cur[i] = 1;
@@ -515,8 +593,9 @@ function splitRegion(op: Uint8Array, comp: Int32Array, id: number, cells: number
         if (q >= 0 && lab[q] && lab[q] !== lab[i]) { op[i] = 0; break; }
       }
     }
-    return;
+    return true;
   }
+  return false;
 }
 
 /**
@@ -618,4 +697,39 @@ export function segmentAtTap(gray: GrayImage, tap: [number, number], scale = 4):
   const mo = moments(comp, w, h);
   if (mo.area < 0.002 * w * h || mo.area > 0.45 * w * h) return null;
   return { mask: comp, width: w, height: h, area: mo.area, cx: mo.cx, cy: mo.cy };
+}
+
+/**
+ * Pose refinement that maximises the overlap of the twin's silhouette (holes included) with the segmented clip:
+ * coordinate search over 3 rotations about the part centre and 3 translations, step halving. The edge fit is
+ * dominated by the long arch and can leave the toe / heel ends turned about the centre leg; the outline overlap
+ * weighs every part of the clip by its area (field frames: overlap 0.77 -> 0.83). Bounded by `maxEvals`.
+ */
+export function refineByOverlap(model: TrackingModel, pose: Mat4, seg: SegmentResult, K: Intrinsics, centre: [number, number, number],
+                                maxEvals = 90): { pose: Mat4; iou: number } {
+  let P = pose, best = silhouetteIoU(model, P, seg, K);
+  const z = Math.max(50, P[2][3]);
+  let da = 0.06, dt = 0.015 * z, evals = 1;
+  const rot = (Q: Mat4, axis: number, a: number): Mat4 => {
+    const c = Math.cos(a), s = Math.sin(a);
+    const R = axis === 0 ? [[1, 0, 0], [0, c, -s], [0, s, c]] : axis === 1 ? [[c, 0, s], [0, 1, 0], [-s, 0, c]] : [[c, -s, 0], [s, c, 0], [0, 0, 1]];
+    const pc = [0, 1, 2].map((r) => Q[r][0] * centre[0] + Q[r][1] * centre[1] + Q[r][2] * centre[2] + Q[r][3]);
+    const rows = [0, 1, 2].map((r) => {
+      const row = [0, 1, 2].map((k) => R[r][0] * Q[0][k] + R[r][1] * Q[1][k] + R[r][2] * Q[2][k]);
+      return [...row, pc[r] - (row[0] * centre[0] + row[1] * centre[1] + row[2] * centre[2])];
+    });
+    return [...rows, [0, 0, 0, 1]] as Mat4;
+  };
+  while (evals < maxEvals && da > 0.005) {
+    let improved = false;
+    for (let ax = 0; ax < 6 && evals < maxEvals; ax++) for (const sg of [-1, 1]) {
+      let Q: Mat4;
+      if (ax < 3) Q = rot(P, ax, sg * da);
+      else { Q = P.map((r) => r.slice()) as Mat4; Q[ax - 3][3] += sg * (ax === 5 ? 2 * dt : dt); }
+      const v = silhouetteIoU(model, Q, seg, K); evals++;
+      if (v > best + 1e-4) { best = v; P = Q; improved = true; }
+    }
+    if (!improved) { da *= 0.5; dt *= 0.5; }
+  }
+  return { pose: P, iou: best };
 }
